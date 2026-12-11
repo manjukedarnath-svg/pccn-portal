@@ -803,7 +803,8 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
 
 <script>
 (function(){
-  var STORAGE_KEY = "pccn_mod01_progress_v2";
+  var STORAGE_KEY = "pccn_mod01_progress_v3"; /* key My Courses and the account sync read */
+  try { if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem("pccn_mod01_progress_v2")) localStorage.setItem(STORAGE_KEY, localStorage.getItem("pccn_mod01_progress_v2")); } catch(e) {}
 
   var pretest = [
     {q:"The Pediatric Assessment Triangle has three corners: Appearance, Work of Breathing, and:",

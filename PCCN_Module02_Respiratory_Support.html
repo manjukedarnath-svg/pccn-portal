@@ -189,6 +189,7 @@
 
 header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,102,.82)),url('assets/dt-infusion-real.png') center 30%/cover no-repeat !important;}
 </style>
+<script src="pccn-question-bank.js"></script>
 </head>
 <body>
 <div style="background:#1F0938;font-family:'Poppins',-apple-system,sans-serif;font-size:12px;padding:8px 20px;display:flex;gap:18px;align-items:center;"><a href="PCCN_Landing_Page.html" style="color:#F0D9A8;text-decoration:none;font-weight:600;">← PCCN Portal</a><a href="PCCN_Course_Hub.html" style="color:rgba(255,255,255,.85);text-decoration:none;">All modules</a><a href="PCCN_My_Courses.html" style="color:rgba(255,255,255,.85);text-decoration:none;">My progress</a></div>
@@ -240,7 +241,7 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
   <section class="mod-section" id="pretest">
     <div class="sec-head"><span class="sec-num">0</span><h2 class="sec-title">Pre-Test</h2></div>
     <div class="sec-underline"></div>
-    <p class="sec-sub">5 quick questions, ungraded — just a baseline.</p>
+    <p class="sec-sub">10 quick questions, ungraded — just a baseline.</p>
     <div class="card" id="pretestCard"></div>
     <button class="btn secondary" id="pretestSubmit">Check my answers</button>
     <div class="result-banner" id="pretestResult"></div>
@@ -584,10 +585,10 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
     <div class="sec-underline"></div>
     <p class="sec-sub">This module quiz is Step 1 of 4</p>
     <div class="path">
-      <div class="step active"><div class="snum">STEP 1</div><div class="stext">Pre-Test &amp; Module Quiz</div><div class="sdetail">&gt;50% — you are here</div></div>
+      <div class="step active"><div class="snum">STEP 1</div><div class="stext">Pre-Test &amp; Module Quiz</div><div class="sdetail">80% pass — you are here</div></div>
       <div class="step"><div class="snum">STEP 2</div><div class="stext">Study + webinar</div><div class="sdetail">70% attendance</div></div>
       <div class="step"><div class="snum">STEP 3</div><div class="stext">Hands-on workshop</div><div class="sdetail">Prerequisites met</div></div>
-      <div class="step"><div class="snum">STEP 4</div><div class="stext">Final exam — MCQ/OSCE</div><div class="sdetail">&gt;50% overall</div></div>
+      <div class="step"><div class="snum">STEP 4</div><div class="stext">Final exam — MCQ/OSCE</div><div class="sdetail">MCQ 80% · every OSCE station passed</div></div>
     </div>
   </section>
 
@@ -595,7 +596,7 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
   <section class="mod-section" id="quiz">
     <div class="sec-head"><span class="sec-num">Q</span><h2 class="sec-title">Module Quiz</h2></div>
     <div class="sec-underline"></div>
-    <p class="sec-sub" id="quizSub">12 graded questions · &gt;50% to pass Step 1</p>
+    <p class="sec-sub" id="quizSub">20 graded questions · 80% to pass Step 1</p>
     <div class="quiz-card" id="quizCard"></div>
     <button class="btn" id="quizSubmit">Submit Quiz</button>
     <button class="btn secondary" id="quizRetake" style="display:none;">Retake Quiz</button>
@@ -636,7 +637,8 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
 
 <script>
 (function(){
-  var STORAGE_KEY = "pccn_mod02_progress";
+  var STORAGE_KEY = "pccn_mod02_progress_v3"; /* key My Courses and the account sync read */
+  try { if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem("pccn_mod02_progress")) localStorage.setItem(STORAGE_KEY, localStorage.getItem("pccn_mod02_progress")); } catch(e) {}
 
   var pretest = [
     {q:"A sick infant is tachypnoeic with nasal flaring but is still alert and the airway is maintainable. This is best described as:",
@@ -690,6 +692,12 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
     });
   }
 
+  /* add the reviewed question-bank items (pccn-question-bank.js) so the pre-test is 10 and the quiz 20 */
+  (function(){ var b = window.PCCN_QBANK && window.PCCN_QBANK["02"]; if (!b) return;
+    function c(x){ return {q:x.text, opts:x.options, a:x.answer}; }
+    if (b.pretestAdd) pretest.push.apply(pretest, b.pretestAdd.map(c));
+    if (b.quizAdd) quiz.push.apply(quiz, b.quizAdd.map(c)); })();
+
   var pretestCard = document.getElementById("pretestCard");
   pretest.forEach(function(item,idx){
     var qDiv = document.createElement("div");
@@ -714,7 +722,7 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
   });
 
   var quizCard = document.getElementById("quizCard");
-  document.getElementById("quizSub").textContent = quiz.length+" graded questions · score >50% to pass this module's Step 1 requirement";
+  document.getElementById("quizSub").textContent = quiz.length+" graded questions · score 80% or more to pass this module's Step 1 requirement";
   quiz.forEach(function(item,idx){
     var qDiv = document.createElement("div");
     qDiv.className = "quiz-q";
@@ -746,12 +754,12 @@ header.hero{background:linear-gradient(115deg,rgba(31,9,56,.93) 25%,rgba(62,18,1
   document.getElementById("quizSubmit").addEventListener("click", function(){
     var score = gradeQuiz();
     var pct = Math.round((score/quiz.length)*100);
-    var pass = score > quiz.length/2;
+    var pass = score >= Math.ceil(quiz.length*0.8);
     var banner = document.getElementById("quizResult");
     banner.className = "result-banner " + (pass ? "pass" : "fail");
     banner.innerHTML = "<b>"+score+" / "+quiz.length+" ("+pct+"%) — "+(pass ? "PASS" : "Not yet — try again")+"</b>" +
-      (pass ? "Module Quiz requirement for Step 1 met (&gt;50%). Correct/incorrect answers are marked above."
-             : "You need &gt;50% to clear Step 1 for this module. Review the highlighted answers above, then retake.");
+      (pass ? "Module Quiz requirement for Step 1 met (80%). Correct/incorrect answers are marked above."
+             : "You need 80% ("+Math.ceil(quiz.length*0.8)+"/"+quiz.length+") to clear Step 1 for this module. Review the highlighted answers above, then retake.");
     this.style.display = "none";
     document.getElementById("quizRetake").style.display = "inline-block";
     try{
