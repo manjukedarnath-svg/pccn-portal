@@ -1,0 +1,539 @@
+{
+ "id": "s13",
+ "module": "11",
+ "title": "The Morphine Pump",
+ "subtitle": "2-year-old after surgery who is found drowsy with slow breathing",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "2 years",
+  "weight": "12 kg",
+  "sex": "boy"
+ },
+ "stem": "Surgical ward, 2:00 am. Aarav, 2 years, had abdominal surgery yesterday and is on a morphine infusion. His mother calls you: he is very sleepy. You are his nurse.",
+ "parent": "\"He was crying in pain at midnight. Now he is so sleepy I can't wake him. His lips look blue.\"",
+ "vitals": {
+  "hr": 92,
+  "rr": 8,
+  "spo2": 84,
+  "bp": "88/52",
+  "crt": 2,
+  "temp": 37.0,
+  "avpu": "P",
+  "note": "Responds only to pain. RR 8, shallow; SpO₂ 84% in room air. Pinpoint pupils. The infusion pump is running at 10 mL/hour."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable, life-threatening — respiratory: respiratory depression, likely from opioid",
+     "vitals": {},
+     "outcome": "You call for help and support his breathing.",
+     "best": true,
+     "note": "RR 8, SpO₂ 84% and pinpoint pupils in a child on morphine = opioid toxicity."
+    },
+    {
+     "text": "Unstable — circulation: shock after surgery",
+     "vitals": {
+      "spo2": 80
+     },
+     "outcome": "A bolus runs; his breathing does not improve.",
+     "best": false,
+     "note": "His CRT is normal; the problem is breathing."
+    },
+    {
+     "text": "Unstable — neurological: a seizure",
+     "vitals": {
+      "rr": 6
+     },
+     "outcome": "You prepare a benzodiazepine.",
+     "best": false,
+     "note": "A benzodiazepine would make the breathing worse."
+    },
+    {
+     "text": "Stable — sleeping well after the pain",
+     "vitals": {
+      "rr": 2,
+      "spo2": 60
+     },
+     "outcome": "One hour later he is apnoeic.",
+     "best": false,
+     "note": "A child you cannot wake is not sleeping well."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Respiratory: respiratory depression (opioid toxicity)",
+   "must": [
+    "respiratory depression"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "Support and reverse",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Stop the morphine infusion",
+        "grade": "correct"
+       },
+       {
+        "v": "Call for help; open the airway; bag-mask ventilation with oxygen",
+        "grade": "correct"
+       },
+       {
+        "v": "Naloxone as prescribed: for postoperative respiratory depression, small doses (1–4 microgram/kg) repeated every 2–3 minutes until breathing is adequate",
+        "grade": "correct"
+       },
+       {
+        "v": "Monitor SpO₂, HR and RR",
+        "grade": "correct"
+       },
+       {
+        "v": "Shake him hard to wake him",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give a large dose of naloxone at once to wake him fully",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Stop the morphine infusion; Call for help; open the airway; bag-mask ventilation with oxygen; Naloxone as prescribed: for postoperative respiratory depression, small doses (1–4 microgram/kg) repeated every 2–3 minutes until breathing is adequate; Monitor SpO₂, HR and RR",
+     "outcome": "Infusion stopped, bag-mask ventilation, naloxone 24 microgram titrated: RR 20, SpO₂ 97%.",
+     "vitals": {
+      "rr": 20,
+      "spo2": 97,
+      "hr": 120,
+      "avpu": "V"
+     },
+     "best": true,
+     "note": "Stop, support, reverse."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The infusion is stopped, but breathing support is slow.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Shake him hard to wake him",
+     "outcome": "He does not wake; breathing stays slow.",
+     "vitals": {},
+     "best": false,
+     "note": "Support the breathing."
+    },
+    {
+     "text": "Give a large dose of naloxone at once to wake him fully",
+     "outcome": "He wakes screaming in pain with a high BP.",
+     "vitals": {
+      "hr": 170,
+      "bp": "120/80"
+     },
+     "best": false,
+     "note": "Titrate naloxone in postoperative patients to keep some pain relief."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Find the error",
+   "tag": "R · Reassessment",
+   "label": "What you find",
+   "prompt": "He is breathing well. You check the infusion. What is the problem?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you find",
+      "opts": [
+       {
+        "v": "Prescription: morphine 12 mg in 50 mL at 1.0 mL/hour = 20 microgram/kg/hour",
+        "grade": "correct"
+       },
+       {
+        "v": "The pump was set at 10 mL/hour: the trailing zero in \"1.0\" was misread",
+        "grade": "correct"
+       },
+       {
+        "v": "He received ten times the dose for about two hours",
+        "grade": "correct"
+       },
+       {
+        "v": "Naloxone lasts less than morphine: watch for him becoming drowsy again; a naloxone infusion may be needed",
+        "grade": "correct"
+       },
+       {
+        "v": "Restart the morphine at 10 mL/hour",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Prescription: morphine 12 mg in 50 mL at 1.0 mL/hour = 20 microgram/kg/hour; The pump was set at 10 mL/hour: the trailing zero in \"1.0\" was misread; He received ten times the dose for about two hours; Naloxone lasts less than morphine: watch for him becoming drowsy again; a naloxone infusion may be needed",
+     "outcome": "The error is found; he is closely monitored. At 3 am he becomes drowsy again; a naloxone infusion is started.",
+     "vitals": {
+      "rr": 18,
+      "spo2": 97
+     },
+     "best": true,
+     "note": "Find the cause; never use a trailing zero; watch for re-sedation."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The error is found, but re-sedation is not planned for.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Restart the morphine at 10 mL/hour",
+     "outcome": "He stops breathing again.",
+     "vitals": {
+      "rr": 4,
+      "spo2": 75
+     },
+     "best": false,
+     "note": "Never restart without checking the prescription."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "His mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "His mother asks what happened. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "He received too much pain medicine because of an error with the pump",
+        "grade": "correct"
+       },
+       {
+        "v": "We are sorry; we have given medicine to reverse it and are watching him closely",
+        "grade": "correct"
+       },
+       {
+        "v": "A senior doctor will meet you to explain more",
+        "grade": "correct"
+       },
+       {
+        "v": "Say it was his body's reaction",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "He received too much pain medicine because of an error with the pump; We are sorry; we have given medicine to reverse it and are watching him closely; A senior doctor will meet you to explain more",
+     "outcome": "She is upset but appreciates the honesty.",
+     "vitals": {},
+     "best": true,
+     "note": "Open disclosure: honest, apologise, explain what next."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She gets part of the story.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Say it was his body's reaction",
+     "outcome": "She later learns the truth.",
+     "vitals": {},
+     "best": false,
+     "note": "Open disclosure is honest, apologetic and timely."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "Reporting",
+   "tag": "EC · Effective communication — team",
+   "label": "What you do",
+   "prompt": "What do you do after the event?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you do",
+      "opts": [
+       {
+        "v": "Report it in the incident system",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep the syringe, pump and prescription for review",
+        "grade": "correct"
+       },
+       {
+        "v": "Inform the consultant and the nurse in charge",
+        "grade": "correct"
+       },
+       {
+        "v": "Learn: write \"1 mL/hour\", never \"1.0\"; independent double-check of pump settings",
+        "grade": "correct"
+       },
+       {
+        "v": "Throw the syringe away",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Report it in the incident system; Keep the syringe, pump and prescription for review; Inform the consultant and the nurse in charge; Learn: write \"1 mL/hour\", never \"1.0\"; independent double-check of pump settings",
+     "outcome": "A no-blame review leads to a pump-setting double-check.",
+     "vitals": {},
+     "best": true,
+     "note": "Report, keep evidence, inform, learn."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "It is reported, but the evidence is lost.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Throw the syringe away",
+     "outcome": "The review cannot find the cause.",
+     "vitals": {},
+     "best": false,
+     "note": "Keep the evidence."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To the HDU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "He needs closer monitoring. What is your plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Move to the HDU or PICU with an escort",
+        "grade": "correct"
+       },
+       {
+        "v": "Continuous SpO₂ and RR monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "Naloxone infusion running; bag-mask with him",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR including the error and naloxone doses",
+        "grade": "correct"
+       },
+       {
+        "v": "Leave him on the ward with 4-hourly checks",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Move to the HDU or PICU with an escort; Continuous SpO₂ and RR monitoring; Naloxone infusion running; bag-mask with him; ISBAR including the error and naloxone doses",
+     "outcome": "He goes to the HDU and recovers.",
+     "vitals": {},
+     "best": true,
+     "note": "Monitor continuously; full handover."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He moves, but without the naloxone plan.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Leave him on the ward with 4-hourly checks",
+     "outcome": "At 6 am he is apnoeic.",
+     "vitals": {
+      "rr": 2
+     },
+     "best": false,
+     "note": "He needs continuous monitoring."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What told you this was opioid toxicity?",
+  "Where did the error happen, and what would have caught it?",
+  "What is open disclosure?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Slow breathing, pinpoint pupils and drowsiness on morphine = opioid toxicity."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Stop the infusion, support the breathing, titrate naloxone."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Find the error; watch for re-sedation; naloxone infusion if needed."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Open disclosure: honest and apologetic."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Report, keep the evidence, no trailing zeros, double-check pumps."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Continuous monitoring with a clear handover."
+  }
+ ],
+ "references": [
+  "ISMP list of error-prone abbreviations: no trailing zeros.",
+  "WHO Medication Without Harm.",
+  "IAP ICC PCCN Module 11: medication safety."
+ ],
+ "ending": {
+  "smooth": "Aarav recovers and goes home on day 4.",
+  "detour": "Aarav recovers, but needs a day in the PICU."
+ },
+ "endClip": false
+}

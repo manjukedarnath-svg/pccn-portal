@@ -1,0 +1,592 @@
+{
+ "id": "s5",
+ "module": "04",
+ "title": "The Code Blue",
+ "subtitle": "7-year-old with myocarditis who collapses on the ward in pulseless VT",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "7 years",
+  "weight": "22 kg",
+  "sex": "boy"
+ },
+ "stem": "Paediatric ward, 4:10 pm. Arjun, 7 years, was admitted this morning with viral myocarditis and is on a cardiac monitor. His mother presses the call bell: he went quiet in the middle of a sentence. You are his nurse and you reach the bed first.",
+ "parent": "\"He was talking to me about cricket and then his eyes rolled up. He is not answering me. Do something, please!\"",
+ "vitals": {
+  "hr": 220,
+  "rr": 4,
+  "spo2": 0,
+  "bp": "—",
+  "crt": 6,
+  "temp": 37.2,
+  "avpu": "U",
+  "note": "Unresponsive, not breathing normally, only an occasional gasp. No carotid pulse felt in 10 seconds. The monitor shows a regular broad-complex tachycardia at about 220 a minute. The defibrillator trolley is at the nurses' station, 10 metres away."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — breathing: respiratory arrest, give rescue breaths only",
+     "vitals": {},
+     "outcome": "You give five rescue breaths and recheck. There is still no pulse and nobody has started compressions.",
+     "best": false,
+     "note": "Gasping is not breathing, and there is no pulse: this is cardiac arrest. Rescue breaths alone are for a child with a pulse."
+    },
+    {
+     "text": "Unstable, life-threatening — circulation: cardiac arrest in pulseless VT",
+     "vitals": {},
+     "outcome": "You shout for help, call the code and start compressions while a colleague runs for the defibrillator.",
+     "best": true,
+     "note": "Unresponsive, no normal breathing and no pulse = cardiac arrest. Broad-complex tachycardia without a pulse is pulseless VT, a shockable rhythm: CPR now and a shock as soon as the defibrillator arrives."
+    },
+    {
+     "text": "Unstable — neurological: a seizure; turn him on his side and wait",
+     "vitals": {},
+     "outcome": "You place him in the recovery position. A minute later he is grey and still pulseless.",
+     "best": false,
+     "note": "Eyes rolling up can happen at the moment the brain loses its blood supply. With no pulse this is arrest, not a seizure."
+    },
+    {
+     "text": "Stable — a faint; lie him flat and recheck the monitor lead",
+     "vitals": {},
+     "outcome": "You check the leads while he lies there. Two minutes pass with no circulation.",
+     "best": false,
+     "note": "A monitor rhythm must always be checked against the child. No pulse with that rhythm is pulseless VT."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Circulation: cardiac arrest (pulseless VT)",
+   "must": [
+    "cardiac arrest",
+    "pulseless VT is a shockable rhythm"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "First minutes",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do in the first minutes?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Shout for help and call the code; note the time",
+        "grade": "correct"
+       },
+       {
+        "v": "Start high-quality CPR: 15 compressions to 2 breaths, 100–120 a minute, one-third of the chest depth, full recoil",
+        "grade": "correct"
+       },
+       {
+        "v": "Defibrillator pads on as soon as it arrives; shock 2 J/kg (about 50 J), then resume CPR at once without a pulse check",
+        "grade": "correct"
+       },
+       {
+        "v": "Bag-mask ventilation with 100% oxygen and an oropharyngeal airway",
+        "grade": "ok"
+       },
+       {
+        "v": "Give adrenaline first, before the shock",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Check the pulse for a full minute to be sure",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Synchronised cardioversion at 1 J/kg",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Shout for help and call the code; note the time; Start high-quality CPR: 15 compressions to 2 breaths, 100–120 a minute, one-third of the chest depth, full recoil; Defibrillator pads on as soon as it arrives; shock 2 J/kg (about 50 J), then resume CPR at once without a pulse check",
+     "outcome": "Compressions start within 15 seconds. The pads go on and the first shock of 50 J is delivered at 2 minutes; CPR resumes straight away.",
+     "vitals": {},
+     "best": true,
+     "note": "Shockable arrest: CPR, then shock as early as possible, then straight back to CPR. Every pause costs perfusion."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "CPR has started, but the shock is not yet planned and the compressions keep stopping.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give adrenaline first, before the shock",
+     "outcome": "Adrenaline is drawn up and given while the defibrillator waits. The first shock is delayed by four minutes.",
+     "vitals": {},
+     "best": false,
+     "note": "In a shockable rhythm the first treatment is the shock. Adrenaline comes after the second shock."
+    },
+    {
+     "text": "Check the pulse for a full minute to be sure",
+     "outcome": "A minute passes with no compressions. His coronary perfusion falls to nothing.",
+     "vitals": {},
+     "best": false,
+     "note": "Pulse checks take no more than 10 seconds. If unsure, start CPR."
+    },
+    {
+     "text": "Synchronised cardioversion at 1 J/kg",
+     "outcome": "The defibrillator waits for an R wave it cannot sync to; the shock does not fire and time is lost.",
+     "vitals": {},
+     "best": false,
+     "note": "Synchronised cardioversion is for VT or SVT with a pulse. Pulseless VT gets an unsynchronised shock."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "The second loop",
+   "tag": "R · Reassessment",
+   "label": "At the 2-minute rhythm check",
+   "prompt": "After 2 minutes of CPR the rhythm is still pulseless VT. What now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "At the 2-minute rhythm check",
+      "opts": [
+       {
+        "v": "Second shock at 4 J/kg (about 100 J), then CPR for 2 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "Adrenaline 0.01 mg/kg IV/IO (0.22 mg = 2.2 mL of 0.1 mg/mL) after the second shock, then every 3–5 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "Amiodarone 5 mg/kg (110 mg) after the third shock if still in VT",
+        "grade": "correct"
+       },
+       {
+        "v": "Think of reversible causes: the 4 Hs and 4 Ts (hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis)",
+        "grade": "correct"
+       },
+       {
+        "v": "Swap the person doing compressions every 2 minutes",
+        "grade": "ok"
+       },
+       {
+        "v": "Give calcium chloride routinely",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Stop CPR every minute to look at the monitor",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Second shock at 4 J/kg (about 100 J), then CPR for 2 minutes; Adrenaline 0.01 mg/kg IV/IO (0.22 mg = 2.2 mL of 0.1 mg/mL) after the second shock, then every 3–5 minutes; Amiodarone 5 mg/kg (110 mg) after the third shock if still in VT; Think of reversible causes: the 4 Hs and 4 Ts (hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis)",
+     "outcome": "Second shock at 100 J, adrenaline after it, third shock and amiodarone 110 mg. At the next check there is a narrow-complex rhythm and a pulse: return of spontaneous circulation at 9 minutes. HR 128, BP 82/48.",
+     "vitals": {
+      "hr": 128,
+      "bp": "82/48",
+      "spo2": 94,
+      "rr": 14,
+      "crt": 3,
+      "avpu": "P"
+     },
+     "best": true,
+     "note": "Shock, CPR, adrenaline after the second shock and every 3–5 minutes; amiodarone after the third. Look for the cause."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Shocks continue, but a drug or the next step is missed; ROSC comes two cycles later.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give calcium chloride routinely",
+     "outcome": "Calcium goes in. The rhythm does not change and the next shock is late.",
+     "vitals": {},
+     "best": false,
+     "note": "Calcium is only for hyperkalaemia, hypocalcaemia or calcium-channel blocker toxicity."
+    },
+    {
+     "text": "Stop CPR every minute to look at the monitor",
+     "outcome": "Repeated pauses: no-flow time climbs to 40% of the arrest.",
+     "vitals": {},
+     "best": false,
+     "note": "Rhythm checks are every 2 minutes, kept under 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "His mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you do for his mother",
+   "prompt": "His mother is at the bedside, crying and shouting his name. What do you do?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you do for his mother",
+      "opts": [
+       {
+        "v": "Ask one named staff member to stay with her and explain what is happening",
+        "grade": "correct"
+       },
+       {
+        "v": "Offer her the choice to stay during the resuscitation, standing where she does not block the team",
+        "grade": "correct"
+       },
+       {
+        "v": "Give honest, short updates; do not promise that he will be fine",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell her firmly to leave and close the curtain",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Reassure her that he will be fine",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Ask one named staff member to stay with her and explain what is happening; Offer her the choice to stay during the resuscitation, standing where she does not block the team; Give honest, short updates; do not promise that he will be fine",
+     "outcome": "A staff nurse stays beside her and explains each step. She watches the team work and later says that seeing it helped.",
+     "vitals": {},
+     "best": true,
+     "note": "Offer presence with a dedicated support person, and be honest."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Someone speaks to her once, then she is left on her own.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Tell her firmly to leave and close the curtain",
+     "outcome": "She is left alone outside, hearing the alarms, and later says nobody told her anything.",
+     "vitals": {},
+     "best": false,
+     "note": "Most parents want to be offered the choice to be present. A support person makes it safe for the team."
+    },
+    {
+     "text": "Reassure her that he will be fine",
+     "outcome": "He is, this time, but she was promised something nobody could know.",
+     "vitals": {},
+     "best": false,
+     "note": "False reassurance destroys trust if things go badly."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "The team",
+   "tag": "EC · Effective communication — team",
+   "label": "How the team works",
+   "prompt": "Six people are now at the bed. How do you keep the resuscitation organised?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "How the team works",
+      "opts": [
+       {
+        "v": "One team leader, standing back, who gives the orders",
+        "grade": "correct"
+       },
+       {
+        "v": "Named roles: airway, compressions, defibrillator, drugs, recorder with the timer",
+        "grade": "correct"
+       },
+       {
+        "v": "Closed-loop communication: \"Adrenaline 0.22 mg IV\" — \"0.22 mg IV given at 4:16\"",
+        "grade": "correct"
+       },
+       {
+        "v": "Safe shocks: \"Charging — everyone clear — oxygen away — shocking\"",
+        "grade": "correct"
+       },
+       {
+        "v": "Everyone gives orders as they think of them",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "The recorder also does compressions",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "One team leader, standing back, who gives the orders; Named roles: airway, compressions, defibrillator, drugs, recorder with the timer; Closed-loop communication: \"Adrenaline 0.22 mg IV\" — \"0.22 mg IV given at 4:16\"; Safe shocks: \"Charging — everyone clear — oxygen away — shocking\"",
+     "outcome": "The doses and times are called back and recorded; the leader announces each 2-minute cycle.",
+     "vitals": {},
+     "best": true,
+     "note": "Leader, roles, closed loop, safe shocks."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Roles are mostly set, but one order is not read back and gets missed.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Everyone gives orders as they think of them",
+     "outcome": "Two people give adrenaline 30 seconds apart.",
+     "vitals": {},
+     "best": false,
+     "note": "Without one leader, drugs get doubled or missed."
+    },
+    {
+     "text": "The recorder also does compressions",
+     "outcome": "Nobody writes the times down; the next adrenaline is 8 minutes late.",
+     "vitals": {},
+     "best": false,
+     "note": "The recorder only records and keeps the timer."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "After ROSC",
+   "tag": "T · Transport",
+   "label": "Your plan after ROSC",
+   "prompt": "Arjun has a pulse. He needs the PICU. What is your plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your plan after ROSC",
+      "opts": [
+       {
+        "v": "PICU, with a doctor and nurse escort and the transport monitor-defibrillator, pads left on",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep SpO₂ 94–98%, avoid low BP (treat SBP below 70 + 2 × age), check glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Prevent fever; keep the temperature 36–37.5 °C",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR handover to the PICU with the arrest times, shocks and drugs",
+        "grade": "correct"
+       },
+       {
+        "v": "Remove the pads to make the transfer easier",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Return him to the ward with 4-hourly observations",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "PICU, with a doctor and nurse escort and the transport monitor-defibrillator, pads left on; Keep SpO₂ 94–98%, avoid low BP (treat SBP below 70 + 2 × age), check glucose; Prevent fever; keep the temperature 36–37.5 °C; ISBAR handover to the PICU with the arrest times, shocks and drugs",
+     "outcome": "Arjun reaches the PICU with pads on, BP 88/50, SpO₂ 96%, temperature 36.8 °C.",
+     "vitals": {},
+     "best": true,
+     "note": "Post-arrest care: oxygen, BP and temperature targets, glucose, pads on, ICU."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He reaches the PICU, but without the arrest summary; the PICU team rings the ward to find out the drug times.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Remove the pads to make the transfer easier",
+     "outcome": "In the lift he goes back into VT and the pads have to be reapplied.",
+     "vitals": {
+      "hr": 220,
+      "bp": "—"
+     },
+     "best": false,
+     "note": "After a VT arrest, the pads stay on until he is settled in the PICU."
+    },
+    {
+     "text": "Return him to the ward with 4-hourly observations",
+     "outcome": "Two hours later the ward nurse finds him hypotensive.",
+     "vitals": {
+      "bp": "68/40"
+     },
+     "best": false,
+     "note": "After cardiac arrest a child needs intensive care."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What told you this was an arrest and not a seizure or a faint?",
+  "In what order did the shocks and drugs come, and why?",
+  "How did the team avoid doubled or missed doses?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Unresponsive, no normal breathing, no pulse = arrest. Broad-complex tachycardia without a pulse = pulseless VT, shockable."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "CPR 15:2 at 100–120/min, shock 2 J/kg as early as possible, straight back to CPR."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Rhythm check every 2 min: 4 J/kg; adrenaline 0.01 mg/kg after the 2nd shock, every 3–5 min; amiodarone 5 mg/kg after the 3rd."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Offer presence with one support person; honest updates."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "One leader, named roles, closed loop, recorder with a timer, safe shocks."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Pads on, post-arrest targets, escort, ISBAR to the PICU."
+  }
+ ],
+ "references": [
+  "AHA PALS Provider Manual 2020 and the 2020 AHA Guidelines for CPR and ECC: pediatric cardiac arrest algorithm.",
+  "IAP ICC PCCN Module 04: arrhythmias, BLS and PALS."
+ ],
+ "ending": {
+  "smooth": "Arjun reaches the PICU with a good blood pressure and wakes the next morning. He goes on to an ICD assessment.",
+  "detour": "Arjun has ROSC, but the delays mean a longer time without circulation; he needs ventilation and a neurological review."
+ },
+ "endClip": false
+}

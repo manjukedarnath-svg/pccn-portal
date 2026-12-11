@@ -1,0 +1,575 @@
+{
+ "id": "s10",
+ "module": "08",
+ "title": "The Breathless, Drowsy Child",
+ "subtitle": "10-year-old with diabetic ketoacidosis",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "10 years",
+  "weight": "30 kg",
+  "sex": "girl"
+ },
+ "stem": "Paediatric emergency, 7:15 pm. Kavya, 10 years, has vomited all day and has tummy pain. She is breathing deeply and is drowsy. You are the emergency nurse.",
+ "parent": "\"She has been drinking water all the time for two weeks. She lost weight. Today she kept vomiting.\"",
+ "vitals": {
+  "hr": 130,
+  "rr": 32,
+  "spo2": 98,
+  "bp": "108/66",
+  "crt": 3,
+  "temp": 37.0,
+  "avpu": "V",
+  "note": "Drowsy, GCS 14. Deep, sighing breathing, RR 32, no recessions; fruity breath. HR 130, BP 108/66, CRT 3 seconds, dry mouth. Bedside glucose 32 mmol/L; ketones 5.8 mmol/L; pH 7.05, HCO₃ 6, K 5.6, Na 131."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: asthma or pneumonia",
+     "vitals": {},
+     "outcome": "You start a nebuliser. Her pH does not change.",
+     "best": false,
+     "note": "Deep sighing breathing without effort or wheeze is compensation for acidosis."
+    },
+    {
+     "text": "Unstable — circulation: shock, give 60 mL/kg quickly",
+     "vitals": {},
+     "outcome": "Three boluses go in. Two hours later she has a headache.",
+     "best": false,
+     "note": "She is dehydrated but not in shock. Rapid large volumes raise the risk of cerebral oedema."
+    },
+    {
+     "text": "Unstable — neurological: meningitis",
+     "vitals": {},
+     "outcome": "You prepare for an LP. Her acidosis is untreated.",
+     "best": false,
+     "note": "She is drowsy from the acidosis."
+    },
+    {
+     "text": "Unstable, life-threatening — metabolic: severe DKA",
+     "vitals": {},
+     "outcome": "You call the doctor and start the DKA protocol.",
+     "best": true,
+     "note": "High glucose, ketones and pH below 7.1 = severe DKA."
+    },
+    {
+     "text": "Stable — gastroenteritis; give ORS",
+     "vitals": {
+      "avpu": "P"
+     },
+     "outcome": "She cannot keep it down; she becomes more drowsy.",
+     "best": false,
+     "note": "Check the glucose and ketones in any vomiting, drowsy child."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Metabolic: severe diabetic ketoacidosis",
+   "must": [
+    "DKA",
+    "severe"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological",
+       "Metabolic"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 4
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Metabolic"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Metabolic"
+      },
+      "limb": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "The first hour",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do in the first hour?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Two IV lines; blood gas, glucose, electrolytes and ketones",
+        "grade": "correct"
+       },
+       {
+        "v": "0.9% saline 10–20 mL/kg over 20–30 minutes (no shock), then the deficit and maintenance over 24–48 hours",
+        "grade": "correct"
+       },
+       {
+        "v": "Insulin infusion 0.05–0.1 unit/kg/hour, started 1 hour after fluids begin; no insulin bolus",
+        "grade": "correct"
+       },
+       {
+        "v": "Hourly glucose, neuro observations and fluid balance; cardiac monitor for potassium",
+        "grade": "correct"
+       },
+       {
+        "v": "Give an insulin bolus",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give sodium bicarbonate",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Give 20 mL/kg boluses until the HR is normal",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Two IV lines; blood gas, glucose, electrolytes and ketones; 0.9% saline 10–20 mL/kg over 20–30 minutes (no shock), then the deficit and maintenance over 24–48 hours; Insulin infusion 0.05–0.1 unit/kg/hour, started 1 hour after fluids begin; no insulin bolus; Hourly glucose, neuro observations and fluid balance; cardiac monitor for potassium",
+     "outcome": "Fluids start at 7:25 pm; insulin at 1.5 units/hour from 8:25 pm. Potassium is added once K is below 5.5 and she passes urine.",
+     "vitals": {
+      "hr": 118,
+      "crt": 2
+     },
+     "best": true,
+     "note": "Measured fluids, insulin infusion after 1 hour, no bolus, no bicarbonate, close monitoring."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Fluids start, but insulin timing and monitoring are not set.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give an insulin bolus",
+     "outcome": "Her glucose falls too quickly.",
+     "vitals": {},
+     "best": false,
+     "note": "No insulin bolus in DKA; it raises the risk of cerebral oedema and low potassium."
+    },
+    {
+     "text": "Give sodium bicarbonate",
+     "outcome": "Her potassium drops and she becomes more drowsy.",
+     "vitals": {},
+     "best": false,
+     "note": "Bicarbonate is not routine in DKA."
+    },
+    {
+     "text": "Give 20 mL/kg boluses until the HR is normal",
+     "outcome": "She gets 60 mL/kg in an hour.",
+     "vitals": {},
+     "best": false,
+     "note": "In DKA without shock, the first bolus is limited and the rest is spread over 24–48 hours."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "The headache",
+   "tag": "R · Reassessment",
+   "label": "Your actions",
+   "prompt": "At 1 am she complains of headache. HR 68, BP 128/82, GCS 12. What do you do?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Think of cerebral oedema; call the doctor now",
+        "grade": "correct"
+       },
+       {
+        "v": "Head up 30°; reduce the IV fluid rate by one-third",
+        "grade": "correct"
+       },
+       {
+        "v": "Prepare mannitol 0.5–1 g/kg or 3% saline 2.5–5 mL/kg over 10–15 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "Neuro observations every 15 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "Give a fluid bolus for the low HR",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give paracetamol and let her sleep",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Wait for a CT scan before treating",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Think of cerebral oedema; call the doctor now; Head up 30°; reduce the IV fluid rate by one-third; Prepare mannitol 0.5–1 g/kg or 3% saline 2.5–5 mL/kg over 10–15 minutes; Neuro observations every 15 minutes",
+     "outcome": "Mannitol is given at 1:10 am; fluid is reduced. By 1:40 am she is GCS 14 and the headache is easing; HR 92.",
+     "vitals": {
+      "hr": 92,
+      "bp": "116/72",
+      "avpu": "V"
+     },
+     "best": true,
+     "note": "Headache, slow HR, rising BP and falling GCS in DKA = cerebral oedema: hyperosmolar therapy now."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She gets some treatment, but the fluid is not reduced.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give a fluid bolus for the low HR",
+     "outcome": "Her GCS drops to 9.",
+     "vitals": {
+      "avpu": "P"
+     },
+     "best": false,
+     "note": "More fluid worsens cerebral oedema."
+    },
+    {
+     "text": "Give paracetamol and let her sleep",
+     "outcome": "At 2 am she is unresponsive.",
+     "vitals": {
+      "avpu": "U"
+     },
+     "best": false,
+     "note": "A headache with a slow HR in DKA is cerebral oedema until proved otherwise."
+    },
+    {
+     "text": "Wait for a CT scan before treating",
+     "outcome": "The CT is delayed an hour; she deteriorates.",
+     "vitals": {},
+     "best": false,
+     "note": "Treat first; CT later."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Her mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "Her mother asks what is wrong. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "Her sugar is very high because her body is not making insulin; this is diabetes",
+        "grade": "correct"
+       },
+       {
+        "v": "We are giving fluids and insulin slowly, and checking her every hour",
+        "grade": "correct"
+       },
+       {
+        "v": "You will learn how to manage it before she goes home",
+        "grade": "correct"
+       },
+       {
+        "v": "\"It is because she ate sweets\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Her sugar is very high because her body is not making insulin; this is diabetes; We are giving fluids and insulin slowly, and checking her every hour; You will learn how to manage it before she goes home",
+     "outcome": "She understands and asks to stay.",
+     "vitals": {},
+     "best": true,
+     "note": "Clear and without blame."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She understands some of it.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"It is because she ate sweets\"",
+     "outcome": "Her mother feels blamed.",
+     "vitals": {},
+     "best": false,
+     "note": "Type 1 diabetes is not caused by what she ate."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "The team",
+   "tag": "EC · Effective communication — team",
+   "label": "What you share",
+   "prompt": "How do you keep the team on the same page overnight?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you share",
+      "opts": [
+       {
+        "v": "A DKA chart with hourly glucose, fluids, insulin rate and neuro observations",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR to the doctor for any change in GCS or HR",
+        "grade": "correct"
+       },
+       {
+        "v": "Double-check the insulin infusion with a second nurse",
+        "grade": "correct"
+       },
+       {
+        "v": "Change the insulin rate without telling anyone",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "A DKA chart with hourly glucose, fluids, insulin rate and neuro observations; ISBAR to the doctor for any change in GCS or HR; Double-check the insulin infusion with a second nurse",
+     "outcome": "Each change is charted and shared.",
+     "vitals": {},
+     "best": true,
+     "note": "Chart, double-check and communicate."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The chart is incomplete.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Change the insulin rate without telling anyone",
+     "outcome": "The doctor does not know the dose.",
+     "vitals": {},
+     "best": false,
+     "note": "Every change is documented and communicated."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To the PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "After the cerebral oedema episode she needs the PICU. What do you plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Doctor and nurse escort with monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "Insulin and fluids on pumps, running during the move",
+        "grade": "correct"
+       },
+       {
+        "v": "Mannitol or 3% saline available",
+        "grade": "correct"
+       },
+       {
+        "v": "Hand over the DKA chart and drug times",
+        "grade": "correct"
+       },
+       {
+        "v": "Stop the insulin for the move",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Doctor and nurse escort with monitoring; Insulin and fluids on pumps, running during the move; Mannitol or 3% saline available; Hand over the DKA chart and drug times",
+     "outcome": "She reaches the PICU safely and stable.",
+     "vitals": {},
+     "best": true,
+     "note": "Infusions running, monitoring, hyperosmolar therapy ready."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She arrives, but without the chart.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Stop the insulin for the move",
+     "outcome": "Her ketones rise again.",
+     "vitals": {},
+     "best": false,
+     "note": "Do not stop the insulin infusion."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "Which results told you this was severe DKA?",
+  "Why no insulin bolus and no bicarbonate?",
+  "What told you she had cerebral oedema?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "High glucose + ketones + pH below 7.1 = severe DKA."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Measured fluids; insulin 0.05–0.1 unit/kg/hour after 1 hour; no bolus, no bicarbonate."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Headache, slow HR, rising BP, falling GCS = cerebral oedema: mannitol or 3% saline, reduce fluid."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Explain without blame."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "DKA chart, double-check insulin, report changes."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Infusions running, monitoring, hyperosmolar therapy ready."
+  }
+ ],
+ "references": [
+  "ISPAD Clinical Practice Consensus Guidelines 2022: diabetic ketoacidosis and hyperglycaemic hyperosmolar state.",
+  "IAP ICC PCCN Module 08: renal, fluid and metabolic care."
+ ],
+ "ending": {
+  "smooth": "Kavya's ketones clear by the next morning. She goes home five days later.",
+  "detour": "Kavya recovers, but needs a few days in the PICU."
+ },
+ "endClip": false
+}
