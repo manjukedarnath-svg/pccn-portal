@@ -1,0 +1,562 @@
+{
+ "id": "s12",
+ "module": "10",
+ "title": "Fever after the Line Flush",
+ "subtitle": "5-year-old on chemotherapy with a central line who develops rigors",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "5 years",
+  "weight": "18 kg",
+  "sex": "girl"
+ },
+ "stem": "Oncology ward, 11:00 am. Sara, 5 years, has leukaemia and a central line. Thirty minutes after the line was flushed, she starts shivering. You are her nurse.",
+ "parent": "\"She was playing before the flush. Now she is shivering and says she is cold. Is it the chemotherapy?\"",
+ "vitals": {
+  "hr": 160,
+  "rr": 30,
+  "spo2": 96,
+  "bp": "88/50",
+  "crt": 3,
+  "temp": 39.4,
+  "avpu": "A",
+  "note": "Rigors, temperature 39.4 °C. HR 160, BP 88/50, CRT 3 seconds, cool hands. Line exit site red with a little pus. Last neutrophil count: 0.3 × 10⁹/L."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: pneumonia",
+     "vitals": {
+      "bp": "80/44"
+     },
+     "outcome": "You order a chest X-ray. Her BP falls to 80/44.",
+     "best": false,
+     "note": "Her breathing is not the main problem."
+    },
+    {
+     "text": "Unstable, life-threatening — circulation: septic shock, probably from the line",
+     "vitals": {},
+     "outcome": "You call the doctor and start the sepsis pathway.",
+     "best": true,
+     "note": "Rigors after a line flush, fever, neutropenia, tachycardia and cool hands = septic shock."
+    },
+    {
+     "text": "Unstable — neurological: febrile seizure risk",
+     "vitals": {
+      "crt": 4
+     },
+     "outcome": "You give paracetamol and wait. Her CRT is 4 seconds.",
+     "best": false,
+     "note": "She is alert; the problem is circulation."
+    },
+    {
+     "text": "Stable — a reaction to the flush; observe",
+     "vitals": {
+      "bp": "74/40"
+     },
+     "outcome": "One hour later she is hypotensive.",
+     "best": false,
+     "note": "Fever with neutropenia is an emergency."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Circulation: septic shock, probably line-related",
+   "must": [
+    "septic shock",
+    "febrile neutropenia"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "The first hour",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Call the doctor; oxygen; monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "Blood cultures from each line lumen and a peripheral vein, using aseptic technique",
+        "grade": "correct"
+       },
+       {
+        "v": "Hand hygiene; scrub the hub with chlorhexidine-alcohol for 15 seconds before accessing the line",
+        "grade": "correct"
+       },
+       {
+        "v": "Fluid bolus 10–20 mL/kg, reassess after each",
+        "grade": "correct"
+       },
+       {
+        "v": "Broad-spectrum antibiotic within 1 hour",
+        "grade": "correct"
+       },
+       {
+        "v": "Wait for the neutrophil count before antibiotics",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Flush the line again to clear it",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Give paracetamol and recheck in an hour",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Call the doctor; oxygen; monitoring; Blood cultures from each line lumen and a peripheral vein, using aseptic technique; Hand hygiene; scrub the hub with chlorhexidine-alcohol for 15 seconds before accessing the line; Fluid bolus 10–20 mL/kg, reassess after each; Broad-spectrum antibiotic within 1 hour",
+     "outcome": "Cultures sent; first bolus in; antibiotic given at 11:35 am. HR 145, BP 92/54.",
+     "vitals": {
+      "hr": 145,
+      "bp": "92/54"
+     },
+     "best": true,
+     "note": "Cultures, fluids and antibiotic within 1 hour; aseptic line access."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Antibiotic is given, but the cultures are not from every lumen.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Wait for the neutrophil count before antibiotics",
+     "outcome": "Two hours pass; she is in shock.",
+     "vitals": {
+      "bp": "72/40"
+     },
+     "best": false,
+     "note": "Antibiotics within 1 hour in febrile neutropenia."
+    },
+    {
+     "text": "Flush the line again to clear it",
+     "outcome": "She rigors again and her BP falls.",
+     "vitals": {
+      "bp": "78/42"
+     },
+     "best": false,
+     "note": "Flushing an infected line pushes bacteria into the blood."
+    },
+    {
+     "text": "Give paracetamol and recheck in an hour",
+     "outcome": "Her BP falls to 76/40.",
+     "vitals": {
+      "bp": "76/40"
+     },
+     "best": false,
+     "note": "Treat the sepsis."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "After the first bolus",
+   "tag": "R · Reassessment",
+   "label": "Your next step",
+   "prompt": "After 20 mL/kg, HR 145, CRT 3 seconds. What now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your next step",
+      "opts": [
+       {
+        "v": "Second bolus 10–20 mL/kg and reassess",
+        "grade": "correct"
+       },
+       {
+        "v": "Hourly observations and urine output",
+        "grade": "correct"
+       },
+       {
+        "v": "Lactate and glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell the oncology consultant; plan for line removal",
+        "grade": "correct"
+       },
+       {
+        "v": "Stop fluids now — she has had enough",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Use the line for the next antibiotic without scrubbing the hub",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Second bolus 10–20 mL/kg and reassess; Hourly observations and urine output; Lactate and glucose; Tell the oncology consultant; plan for line removal",
+     "outcome": "After the second bolus: HR 130, BP 98/60, CRT 2 seconds, passing urine.",
+     "vitals": {
+      "hr": 130,
+      "bp": "98/60",
+      "crt": 2
+     },
+     "best": true,
+     "note": "Reassess after each bolus; watch urine; involve the oncologist."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Fluids continue, but urine output is not monitored.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Stop fluids now — she has had enough",
+     "outcome": "Her BP falls.",
+     "vitals": {
+      "bp": "80/44"
+     },
+     "best": false,
+     "note": "Reassess and continue to treat."
+    },
+    {
+     "text": "Use the line for the next antibiotic without scrubbing the hub",
+     "outcome": "More bacteria enter the blood.",
+     "vitals": {},
+     "best": false,
+     "note": "Scrub the hub every time."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Her mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "Her mother asks if it is the chemotherapy. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "It looks like an infection, possibly in the line; we have given antibiotics",
+        "grade": "correct"
+       },
+       {
+        "v": "Her immunity is low because of the chemotherapy",
+        "grade": "correct"
+       },
+       {
+        "v": "We will check her closely and update you",
+        "grade": "correct"
+       },
+       {
+        "v": "Say it was the flush medicine",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "It looks like an infection, possibly in the line; we have given antibiotics; Her immunity is low because of the chemotherapy; We will check her closely and update you",
+     "outcome": "She understands and stays with her daughter.",
+     "vitals": {},
+     "best": true,
+     "note": "Honest and clear."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She is updated, but not about what happens next.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Say it was the flush medicine",
+     "outcome": "She stops trusting the team.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest about the likely cause."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "The CLABSI bundle",
+   "tag": "EC · Effective communication — team",
+   "label": "What the team does",
+   "prompt": "How does the unit learn from this?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What the team does",
+      "opts": [
+       {
+        "v": "Report the suspected CLABSI",
+        "grade": "correct"
+       },
+       {
+        "v": "Review the maintenance bundle: hand hygiene, scrub the hub, dressing (chlorhexidine, changed every 7 days or when soiled), daily review of the need for the line",
+        "grade": "correct"
+       },
+       {
+        "v": "Audit the unit's CLABSI rate: infections ÷ line-days × 1000",
+        "grade": "correct"
+       },
+       {
+        "v": "Find out who flushed the line and blame them",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Report the suspected CLABSI; Review the maintenance bundle: hand hygiene, scrub the hub, dressing (chlorhexidine, changed every 7 days or when soiled), daily review of the need for the line; Audit the unit's CLABSI rate: infections ÷ line-days × 1000",
+     "outcome": "The review finds the dressing was 10 days old; the unit adds a dressing date label.",
+     "vitals": {},
+     "best": true,
+     "note": "Report, review the bundle, audit, no blame."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "It is reported, but the bundle is not reviewed.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Find out who flushed the line and blame them",
+     "outcome": "Staff stop reporting.",
+     "vitals": {},
+     "best": false,
+     "note": "A no-blame review finds system problems."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To the PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "Her BP dips again and she needs the PICU. What do you plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Doctor and nurse escort; monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "Antibiotics and fluids running",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR with culture times, antibiotic time and fluid volumes",
+        "grade": "correct"
+       },
+       {
+        "v": "Neutropenic precautions",
+        "grade": "correct"
+       },
+       {
+        "v": "Send her without the line care chart",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Doctor and nurse escort; monitoring; Antibiotics and fluids running; ISBAR with culture times, antibiotic time and fluid volumes; Neutropenic precautions",
+     "outcome": "She reaches the PICU safely.",
+     "vitals": {},
+     "best": true,
+     "note": "Escort, infusions, ISBAR."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She arrives, but without the antibiotic time.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Send her without the line care chart",
+     "outcome": "The PICU team does not know about the line.",
+     "vitals": {},
+     "best": false,
+     "note": "Handover includes the line."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What told you this was septic shock?",
+  "What are the CLABSI bundle elements?",
+  "How do you calculate a CLABSI rate?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Rigors after a line flush + fever + neutropenia = septic shock until proven otherwise."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Cultures from each lumen and peripheral, fluids, antibiotic within 1 hour."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Reassess after each bolus; urine output; tell the oncologist."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Honest about the likely cause."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Report, review the bundle, audit, no blame."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Escort, infusions, full handover."
+  }
+ ],
+ "references": [
+  "CDC / NHSN CLABSI definitions and prevention guidance.",
+  "Surviving Sepsis Campaign paediatric guidelines (Weiss et al., 2020).",
+  "IAP ICC PCCN Module 10: infection prevention and bundle care."
+ ],
+ "ending": {
+  "smooth": "Sara's line is removed; she recovers and continues chemotherapy.",
+  "detour": "Sara recovers, but needs a few days in the PICU."
+ },
+ "endClip": false
+}

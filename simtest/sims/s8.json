@@ -1,0 +1,563 @@
+{
+ "id": "s8",
+ "module": "07",
+ "title": "The Seizure Clock",
+ "subtitle": "3-year-old still seizing 15 minutes after rectal diazepam",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "3 years",
+  "weight": "14 kg",
+  "sex": "girl"
+ },
+ "stem": "Paediatric emergency, 9:40 pm. Ananya, 3 years, is carried in jerking all four limbs. The seizure started 15 minutes ago; the family doctor gave rectal diazepam 10 minutes ago. You are the emergency nurse.",
+ "parent": "\"She had fever since this morning. The doctor gave the medicine in the back passage, but she is still shaking. Is she going to die?\"",
+ "vitals": {
+  "hr": 160,
+  "rr": 36,
+  "spo2": 89,
+  "bp": "100/62",
+  "crt": 2,
+  "temp": 39.2,
+  "avpu": "U",
+  "note": "Generalised tonic–clonic movements, eyes deviated, frothing at the mouth. Snoring breathing, SpO₂ 89% in room air. HR 160, CRT 2 seconds. Temperature 39.2 °C."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: aspiration pneumonia, start antibiotics",
+     "vitals": {},
+     "outcome": "You prepare an antibiotic. She is still seizing at 20 minutes.",
+     "best": false,
+     "note": "The low SpO₂ is from the seizure and the airway. Stop the seizure."
+    },
+    {
+     "text": "Unstable — circulation: febrile shock, give a fluid bolus",
+     "vitals": {},
+     "outcome": "The bolus runs. She is still seizing.",
+     "best": false,
+     "note": "Her CRT and BP are normal. The emergency is the seizure."
+    },
+    {
+     "text": "Unstable, life-threatening — neurological: convulsive status epilepticus",
+     "vitals": {},
+     "outcome": "You call for help, note the time and start the seizure clock.",
+     "best": true,
+     "note": "A seizure longer than 5 minutes is status epilepticus; a child brought in still seizing is treated as such."
+    },
+    {
+     "text": "Stable — a febrile seizure; it will stop by itself",
+     "vitals": {
+      "spo2": 84
+     },
+     "outcome": "You wait. At 25 minutes she is still seizing and SpO₂ is 84%.",
+     "best": false,
+     "note": "Febrile seizures that last more than 5 minutes need treatment."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Neurological: convulsive status epilepticus",
+   "must": [
+    "status epilepticus"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 2
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "Stabilise and terminate",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Note the start time and the diazepam time",
+        "grade": "correct"
+       },
+       {
+        "v": "Airway: position, suction the mouth, oxygen 15 L/min by non-rebreather",
+        "grade": "correct"
+       },
+       {
+        "v": "Monitor SpO₂ and HR; check the glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "IV access; give one more benzodiazepine — lorazepam 0.1 mg/kg (1.4 mg) IV — the second and last dose",
+        "grade": "correct"
+       },
+       {
+        "v": "Put a tongue depressor in her mouth",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Hold her limbs down",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Give two more doses of diazepam",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Note the start time and the diazepam time; Airway: position, suction the mouth, oxygen 15 L/min by non-rebreather; Monitor SpO₂ and HR; check the glucose; IV access; give one more benzodiazepine — lorazepam 0.1 mg/kg (1.4 mg) IV — the second and last dose",
+     "outcome": "Oxygen on, SpO₂ 95%. Glucose 5.4 mmol/L. IV line in; lorazepam 1.4 mg given at 9:46 pm. She is still seizing at 9:55 pm.",
+     "vitals": {
+      "spo2": 95
+     },
+     "best": true,
+     "note": "0–5 minutes stabilise; then terminate with a benzodiazepine, counting doses given before arrival — never more than two."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Some steps are done, but the second benzodiazepine is late.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Put a tongue depressor in her mouth",
+     "outcome": "Her tooth breaks and she bleeds into the airway.",
+     "vitals": {
+      "spo2": 84
+     },
+     "best": false,
+     "note": "Never put anything in the mouth of a seizing child."
+    },
+    {
+     "text": "Hold her limbs down",
+     "outcome": "She keeps seizing and you bruise her arm.",
+     "vitals": {},
+     "best": false,
+     "note": "Do not restrain; protect from injury."
+    },
+    {
+     "text": "Give two more doses of diazepam",
+     "outcome": "Her breathing slows to 8 a minute.",
+     "vitals": {
+      "rr": 8,
+      "spo2": 80
+     },
+     "best": false,
+     "note": "Count the dose given before arrival: no more than two benzodiazepine doses in total."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Still seizing",
+   "tag": "R · Reassessment",
+   "label": "Your next step",
+   "prompt": "It is 25 minutes since the seizure started; she is still seizing. What now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your next step",
+      "opts": [
+       {
+        "v": "Second-line drug: levetiracetam 40 mg/kg (560 mg) IV over 5 minutes, or phenytoin 20 mg/kg in saline over 20 minutes with ECG monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "Watch the breathing closely after two benzodiazepines; bag-mask ready",
+        "grade": "correct"
+       },
+       {
+        "v": "Recheck the glucose and temperature; give paracetamol",
+        "grade": "correct"
+       },
+       {
+        "v": "Call the PICU team; prepare for intubation with SOAPME if the seizure continues past 40 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "Give a third dose of benzodiazepine",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give phenytoin in 5% dextrose",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Second-line drug: levetiracetam 40 mg/kg (560 mg) IV over 5 minutes, or phenytoin 20 mg/kg in saline over 20 minutes with ECG monitoring; Watch the breathing closely after two benzodiazepines; bag-mask ready; Recheck the glucose and temperature; give paracetamol; Call the PICU team; prepare for intubation with SOAPME if the seizure continues past 40 minutes",
+     "outcome": "Levetiracetam runs in; the seizure stops at 30 minutes. Her breathing slows to 12 a minute with a good SpO₂ on oxygen; you support with a few bag-mask breaths and it recovers.",
+     "vitals": {
+      "hr": 130,
+      "rr": 22,
+      "spo2": 96,
+      "avpu": "P"
+     },
+     "best": true,
+     "note": "20–40 minutes: second-line drug. More than 40 minutes: refractory — call the PICU and prepare to intubate."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The second-line drug is given, but the airway is not watched; she has a short apnoea.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give a third dose of benzodiazepine",
+     "outcome": "Her breathing slows to 6 a minute; SpO₂ 78%.",
+     "vitals": {
+      "rr": 6,
+      "spo2": 78
+     },
+     "best": false,
+     "note": "Never more than two benzodiazepine doses."
+    },
+    {
+     "text": "Give phenytoin in 5% dextrose",
+     "outcome": "It precipitates in the line.",
+     "vitals": {},
+     "best": false,
+     "note": "Phenytoin is given in saline only."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Her mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "Her mother asks if Ananya is going to die. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "The seizure has stopped; we are watching her breathing closely",
+        "grade": "correct"
+       },
+       {
+        "v": "She will be sleepy for some hours because of the medicines",
+        "grade": "correct"
+       },
+       {
+        "v": "Stay with her and tell her you will update her after the next check",
+        "grade": "correct"
+       },
+       {
+        "v": "\"It is only a febrile seizure, nothing to worry about\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "The seizure has stopped; we are watching her breathing closely; She will be sleepy for some hours because of the medicines; Stay with her and tell her you will update her after the next check",
+     "outcome": "She calms a little and sits beside her daughter.",
+     "vitals": {},
+     "best": true,
+     "note": "Honest, calm, and keep her close."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She gets some information but no idea what happens next.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"It is only a febrile seizure, nothing to worry about\"",
+     "outcome": "She feels dismissed and later learns her daughter went to the PICU.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest; this was a long seizure that needed several medicines."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "Handover",
+   "tag": "EC · Effective communication — team",
+   "label": "Your ISBAR",
+   "prompt": "You call the PICU. What goes in your ISBAR?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your ISBAR",
+      "opts": [
+       {
+        "v": "Identify: Ananya, 3 years, 14 kg",
+        "grade": "correct"
+       },
+       {
+        "v": "Situation: convulsive status epilepticus for 30 minutes, now stopped",
+        "grade": "correct"
+       },
+       {
+        "v": "Background: fever since this morning; rectal diazepam at 9:30, lorazepam 1.4 mg at 9:46, levetiracetam 560 mg at 10:00",
+        "grade": "correct"
+       },
+       {
+        "v": "Assessment: breathing 22, SpO₂ 96% on oxygen, GCS low after the drugs",
+        "grade": "correct"
+       },
+       {
+        "v": "Recommendation: PICU bed now",
+        "grade": "correct"
+       },
+       {
+        "v": "\"Child had a fit, please see\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Identify: Ananya, 3 years, 14 kg; Situation: convulsive status epilepticus for 30 minutes, now stopped; Background: fever since this morning; rectal diazepam at 9:30, lorazepam 1.4 mg at 9:46, levetiracetam 560 mg at 10:00; Assessment: breathing 22, SpO₂ 96% on oxygen, GCS low after the drugs; Recommendation: PICU bed now",
+     "outcome": "The PICU registrar accepts her straight away.",
+     "vitals": {},
+     "best": true,
+     "note": "ISBAR with times and doses."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The ISBAR misses the drug times.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"Child had a fit, please see\"",
+     "outcome": "The PICU registrar has to ring back for everything.",
+     "vitals": {},
+     "best": false,
+     "note": "The drug times and doses are the most important part."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To the PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "What do you take for the move to the PICU?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Oxygen, suction and a bag-mask",
+        "grade": "correct"
+       },
+       {
+        "v": "SpO₂ and HR monitoring",
+        "grade": "correct"
+       },
+       {
+        "v": "The seizure chart with drug times, and midazolam ready in case of another seizure",
+        "grade": "correct"
+       },
+       {
+        "v": "A doctor and nurse escort; recovery position if she is not intubated",
+        "grade": "correct"
+       },
+       {
+        "v": "Send her with a porter only",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Oxygen, suction and a bag-mask; SpO₂ and HR monitoring; The seizure chart with drug times, and midazolam ready in case of another seizure; A doctor and nurse escort; recovery position if she is not intubated",
+     "outcome": "She reaches the PICU safely and sleeps.",
+     "vitals": {},
+     "best": true,
+     "note": "Airway kit, monitoring, drugs and a skilled escort."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She arrives safely, but without the drug chart.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Send her with a porter only",
+     "outcome": "She has a second seizure in the lift; the porter cannot help.",
+     "vitals": {
+      "spo2": 82
+     },
+     "best": false,
+     "note": "After status epilepticus, escort with someone who can manage the airway."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "Why was this status epilepticus from the moment she arrived?",
+  "Why were only two benzodiazepine doses allowed?",
+  "What do you watch after the second-line drug?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Seizure longer than 5 minutes, or arriving still seizing = status epilepticus."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "0–5 min stabilise and check glucose; then a benzodiazepine — never more than two, counting pre-hospital doses."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "20–40 min second-line drug; watch for apnoea; over 40 min call the PICU and prepare to intubate."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Honest and calm; explain the sleepiness."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "ISBAR with all drug times and doses."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Airway kit, monitoring, rescue drug, skilled escort."
+  }
+ ],
+ "references": [
+  "ILAE operational definition of status epilepticus (Trinka et al., 2015).",
+  "APLS / Advanced Paediatric Life Support, 7th edition: convulsive status epilepticus algorithm.",
+  "IAP ICC PCCN Module 07: neurological emergencies."
+ ],
+ "ending": {
+  "smooth": "Ananya wakes after a few hours and goes home two days later.",
+  "detour": "Ananya recovers, but she needs a day of ventilation after the longer seizure."
+ },
+ "endClip": false
+}

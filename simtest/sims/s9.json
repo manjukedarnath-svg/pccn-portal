@@ -1,0 +1,564 @@
+{
+ "id": "s9",
+ "module": "07",
+ "title": "The Unequal Pupil",
+ "subtitle": "7-year-old with meningitis whose GCS falls and one pupil dilates",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "7 years",
+  "weight": "22 kg",
+  "sex": "boy"
+ },
+ "stem": "Paediatric ward, 6:20 am. Rohan, 7 years, is on day 2 of treatment for bacterial meningitis. At midnight his GCS was 13. At the 6 am neuro observations you find a change.",
+ "parent": "\"He was talking to me at midnight. Now he does not answer. His breathing is strange.\"",
+ "vitals": {
+  "hr": 62,
+  "rr": 12,
+  "spo2": 94,
+  "bp": "130/80",
+  "crt": 2,
+  "temp": 38.0,
+  "avpu": "P",
+  "note": "GCS 8: E2 V2 M4. Right pupil 6 mm and sluggish, left 3 mm and reactive. BP 130/80, HR 62, irregular breathing with pauses. SpO₂ 94% in room air."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: irregular breathing, give a salbutamol nebuliser",
+     "vitals": {
+      "avpu": "P"
+     },
+     "outcome": "The nebuliser does nothing. His GCS falls to 7.",
+     "best": false,
+     "note": "The irregular breathing comes from the brainstem."
+    },
+    {
+     "text": "Unstable — circulation: bradycardia, give atropine",
+     "vitals": {},
+     "outcome": "HR rises briefly; the pupil stays large.",
+     "best": false,
+     "note": "Slow pulse with high BP and irregular breathing is Cushing's triad: the cause is raised ICP."
+    },
+    {
+     "text": "Unstable, life-threatening — neurological: raised ICP with impending herniation",
+     "vitals": {},
+     "outcome": "You call for help immediately.",
+     "best": true,
+     "note": "A falling GCS, a dilated pupil and Cushing's triad (high BP, slow HR, irregular breathing) mean herniation is close."
+    },
+    {
+     "text": "Stable — he is sleepy after a bad night",
+     "vitals": {
+      "avpu": "U"
+     },
+     "outcome": "You let him sleep. At 7 am both pupils are large.",
+     "best": false,
+     "note": "A drop of 2 or more in GCS is always an emergency."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Neurological: raised ICP with impending herniation",
+   "must": [
+    "raised ICP",
+    "herniation",
+    "Cushing's triad"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 2
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "Protect the brain",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Call for help: senior doctor and the PICU team",
+        "grade": "correct"
+       },
+       {
+        "v": "Head up 30°, head in the midline, nothing tight around the neck",
+        "grade": "correct"
+       },
+       {
+        "v": "Oxygen; support breathing with a bag-mask if needed",
+        "grade": "correct"
+       },
+       {
+        "v": "Prepare 3% saline 3–5 mL/kg (66–110 mL) over 10–15 minutes, or mannitol 0.5–1 g/kg, as prescribed",
+        "grade": "correct"
+       },
+       {
+        "v": "Check the glucose and sodium",
+        "grade": "correct"
+       },
+       {
+        "v": "Do a lumbar puncture to recheck the CSF",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Lie him flat to improve blood flow to the brain",
+        "grade": "bad",
+        "limb": 3
+       },
+       {
+        "v": "Give a large bolus of 5% dextrose",
+        "grade": "bad",
+        "limb": 4
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Call for help: senior doctor and the PICU team; Head up 30°, head in the midline, nothing tight around the neck; Oxygen; support breathing with a bag-mask if needed; Prepare 3% saline 3–5 mL/kg (66–110 mL) over 10–15 minutes, or mannitol 0.5–1 g/kg, as prescribed; Check the glucose and sodium",
+     "outcome": "Head up, oxygen on, 3% saline 90 mL starts at 6:28 am. The PICU team is on its way.",
+     "vitals": {
+      "spo2": 98
+     },
+     "best": true,
+     "note": "Head up 30° midline, oxygen, hyperosmolar therapy, no LP."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Some steps are done, but the hyperosmolar therapy is delayed.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Do a lumbar puncture to recheck the CSF",
+     "outcome": "The LP worsens the herniation; his breathing stops.",
+     "vitals": {
+      "rr": 0,
+      "spo2": 70
+     },
+     "best": false,
+     "note": "Never do an LP with signs of raised ICP."
+    },
+    {
+     "text": "Lie him flat to improve blood flow to the brain",
+     "outcome": "His GCS falls to 6.",
+     "vitals": {
+      "avpu": "U"
+     },
+     "best": false,
+     "note": "Head up 30° helps venous drainage."
+    },
+    {
+     "text": "Give a large bolus of 5% dextrose",
+     "outcome": "Sodium falls and the brain swells further.",
+     "vitals": {},
+     "best": false,
+     "note": "Hypotonic fluids worsen cerebral oedema."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "After the 3% saline",
+   "tag": "R · Reassessment",
+   "label": "What you check",
+   "prompt": "The 3% saline is in. What do you reassess?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you check",
+      "opts": [
+       {
+        "v": "Pupils and GCS every 15 minutes",
+        "grade": "correct"
+       },
+       {
+        "v": "BP, HR and breathing pattern",
+        "grade": "correct"
+       },
+       {
+        "v": "Sodium (target 145–155 mmol/L) and glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Prepare for intubation with SOAPME and a neuroprotective approach",
+        "grade": "correct"
+       },
+       {
+        "v": "Hyperventilate him hard for the next few hours",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Recheck in 4 hours",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Pupils and GCS every 15 minutes; BP, HR and breathing pattern; Sodium (target 145–155 mmol/L) and glucose; Prepare for intubation with SOAPME and a neuroprotective approach",
+     "outcome": "At 6:45 am the right pupil is 4 mm and reactive; GCS 9; HR 88, BP 112/70. Sodium 148. The PICU team intubates him.",
+     "vitals": {
+      "hr": 88,
+      "bp": "112/70",
+      "rr": 18
+     },
+     "best": true,
+     "note": "Pupils, GCS, vitals and sodium after hyperosmolar therapy; prepare for intubation."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Some checks are done, but the sodium is not.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Hyperventilate him hard for the next few hours",
+     "outcome": "His brain blood flow falls too far.",
+     "vitals": {},
+     "best": false,
+     "note": "Short hyperventilation is only a bridge to definitive treatment."
+    },
+    {
+     "text": "Recheck in 4 hours",
+     "outcome": "His pupils go fixed at 8 am.",
+     "vitals": {
+      "avpu": "U"
+     },
+     "best": false,
+     "note": "After hyperosmolar therapy, reassess every 15 minutes."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "His father",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "His father asks why there are so many doctors. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "The pressure in his brain has gone up; we are giving medicine to bring it down",
+        "grade": "correct"
+       },
+       {
+        "v": "He needs a breathing tube and the intensive care unit",
+        "grade": "correct"
+       },
+       {
+        "v": "This is serious; we will update you after the scan",
+        "grade": "correct"
+       },
+       {
+        "v": "\"He is just tired\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "The pressure in his brain has gone up; we are giving medicine to bring it down; He needs a breathing tube and the intensive care unit; This is serious; we will update you after the scan",
+     "outcome": "He understands it is serious and waits for the update.",
+     "vitals": {},
+     "best": true,
+     "note": "Honest, simple and clear about seriousness."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He is told little about what happens next.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"He is just tired\"",
+     "outcome": "He later feels misled.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest and clear about how serious it is."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "ISBAR to the PICU",
+   "tag": "EC · Effective communication — team",
+   "label": "Your ISBAR",
+   "prompt": "You call the PICU registrar. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your ISBAR",
+      "opts": [
+       {
+        "v": "Rohan, 7 years, 22 kg, day 2 of bacterial meningitis",
+        "grade": "correct"
+       },
+       {
+        "v": "GCS fell from 13 to 8, right pupil 6 mm sluggish, HR 62, BP 130/80, irregular breathing",
+        "grade": "correct"
+       },
+       {
+        "v": "Head up, oxygen, 3% saline 90 mL started at 6:28 am",
+        "grade": "correct"
+       },
+       {
+        "v": "I need you now for intubation and transfer",
+        "grade": "correct"
+       },
+       {
+        "v": "\"Can you come when free?\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Rohan, 7 years, 22 kg, day 2 of bacterial meningitis; GCS fell from 13 to 8, right pupil 6 mm sluggish, HR 62, BP 130/80, irregular breathing; Head up, oxygen, 3% saline 90 mL started at 6:28 am; I need you now for intubation and transfer",
+     "outcome": "The registrar comes immediately.",
+     "vitals": {},
+     "best": true,
+     "note": "ISBAR with clear urgency."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The ISBAR is incomplete.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"Can you come when free?\"",
+     "outcome": "The registrar arrives 40 minutes later.",
+     "vitals": {},
+     "best": false,
+     "note": "Name the urgency."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "CT and PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "He is intubated and needs CT and then the PICU. What do you plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Head up and midline throughout; tube tape not tight around the neck",
+        "grade": "correct"
+       },
+       {
+        "v": "Capnography with EtCO₂ 35–40 mmHg",
+        "grade": "correct"
+       },
+       {
+        "v": "3% saline or mannitol ready; monitor BP to keep the brain perfused",
+        "grade": "correct"
+       },
+       {
+        "v": "Doctor and nurse escort, transport ventilator and full kit",
+        "grade": "correct"
+       },
+       {
+        "v": "Lie him flat on the CT table without checking the tube",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Head up and midline throughout; tube tape not tight around the neck; Capnography with EtCO₂ 35–40 mmHg; 3% saline or mannitol ready; monitor BP to keep the brain perfused; Doctor and nurse escort, transport ventilator and full kit",
+     "outcome": "CT shows cerebral oedema without a collection. He reaches the PICU safely.",
+     "vitals": {},
+     "best": true,
+     "note": "Neuroprotection continues during every move."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He reaches the PICU, but the EtCO₂ drifts low during the trip.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Lie him flat on the CT table without checking the tube",
+     "outcome": "The tube slips; he desaturates.",
+     "vitals": {
+      "spo2": 82
+     },
+     "best": false,
+     "note": "Check the tube and keep the head midline at each move."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "Which signs together told you herniation was close?",
+  "Why no LP, and why head up 30°?",
+  "What do you check after 3% saline?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Falling GCS + dilated pupil + Cushing's triad = impending herniation."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Head up 30° midline, oxygen, 3% saline or mannitol, no LP."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Pupils, GCS and vitals every 15 minutes; sodium 145–155; prepare to intubate."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Honest about how serious it is."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "ISBAR with clear urgency."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Head midline, EtCO₂ 35–40, hyperosmolar therapy ready."
+  }
+ ],
+ "references": [
+  "Kochanek PM et al. Guidelines for the Management of Pediatric Severe Traumatic Brain Injury, 3rd edition (2019): hyperosmolar therapy and ICP care.",
+  "IAP ICC PCCN Module 07: neurological emergencies."
+ ],
+ "ending": {
+  "smooth": "Rohan's pupils stay equal; he is extubated on day 4.",
+  "detour": "Rohan survives, but the delay means a longer stay and a slower recovery."
+ },
+ "endClip": false
+}

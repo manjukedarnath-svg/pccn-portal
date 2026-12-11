@@ -1,0 +1,533 @@
+{
+ "id": "s14",
+ "module": "12",
+ "title": "The Bruised Baby",
+ "subtitle": "4-month-old with a seizure and an unclear story of a fall",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "4 months",
+  "weight": "6 kg",
+  "sex": "boy"
+ },
+ "stem": "Paediatric emergency, 10:30 pm. Ayaan, 4 months, is brought in after a seizure at home. His father says he fell off the bed. You are the emergency nurse.",
+ "parent": "\"He rolled off the bed. Then he started jerking. He was fine before.\"",
+ "vitals": {
+  "hr": 170,
+  "rr": 40,
+  "spo2": 95,
+  "bp": "80/46",
+  "crt": 2,
+  "temp": 36.8,
+  "avpu": "P",
+  "note": "Drowsy, responds to pain, bulging fontanelle. Bruises on the left cheek and chest. HR 170, RR 40, SpO₂ 95%. The story changes: the mother later says he was on the sofa."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: aspiration",
+     "vitals": {},
+     "outcome": "You suction; he is still drowsy.",
+     "best": false,
+     "note": "The problem is the brain."
+    },
+    {
+     "text": "Unstable — circulation: shock",
+     "vitals": {},
+     "outcome": "A bolus goes in; the fontanelle bulges more.",
+     "best": false,
+     "note": "His circulation is adequate."
+    },
+    {
+     "text": "Unstable, life-threatening — neurological: head injury with raised ICP",
+     "vitals": {},
+     "outcome": "You call for help and protect his airway.",
+     "best": true,
+     "note": "Seizure, drowsiness and a bulging fontanelle in an infant = serious head injury."
+    },
+    {
+     "text": "Stable — a minor fall; observe",
+     "vitals": {
+      "spo2": 86
+     },
+     "outcome": "He has another seizure.",
+     "best": false,
+     "note": "A 4-month-old does not get bruises like this from a fall off a bed."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Neurological: head injury with raised ICP; possible abuse",
+   "must": [
+    "head injury",
+    "possible non-accidental injury"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 2
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Neurological"
+      },
+      "limb": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "Stabilise",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Airway, oxygen and monitoring; check the glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Head midline, head up 30°",
+        "grade": "correct"
+       },
+       {
+        "v": "IV access; benzodiazepine if the seizure returns",
+        "grade": "correct"
+       },
+       {
+        "v": "Call the senior doctor and the PICU",
+        "grade": "correct"
+       },
+       {
+        "v": "Ask the parents to leave while you question them",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Wait for the police before treating",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Airway, oxygen and monitoring; check the glucose; Head midline, head up 30°; IV access; benzodiazepine if the seizure returns; Call the senior doctor and the PICU",
+     "outcome": "He is stable on oxygen; glucose normal; CT is planned.",
+     "vitals": {
+      "spo2": 98
+     },
+     "best": true,
+     "note": "Stabilise first."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He is stabilised, but the PICU is called late.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Ask the parents to leave while you question them",
+     "outcome": "They become defensive and leave with the baby.",
+     "vitals": {},
+     "best": false,
+     "note": "Care first; do not interrogate."
+    },
+    {
+     "text": "Wait for the police before treating",
+     "outcome": "He has another seizure untreated.",
+     "vitals": {
+      "spo2": 86
+     },
+     "best": false,
+     "note": "Treatment never waits."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "The concern",
+   "tag": "R · Reassessment",
+   "label": "What you do",
+   "prompt": "You worry about the bruises and the changing story. What do you do?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you do",
+      "opts": [
+       {
+        "v": "Document objectively: exact words of each parent in quotes, times, a body map with measured bruises",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell the consultant your concern",
+        "grade": "correct"
+       },
+       {
+        "v": "Follow the hospital child-protection policy: referral to the child-protection team",
+        "grade": "correct"
+       },
+       {
+        "v": "Standard tests for infant head injury: CT head, skeletal survey, eye examination, blood counts and clotting",
+        "grade": "correct"
+       },
+       {
+        "v": "Accuse the parents",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Write \"abused baby\" in the notes",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Document objectively: exact words of each parent in quotes, times, a body map with measured bruises; Tell the consultant your concern; Follow the hospital child-protection policy: referral to the child-protection team; Standard tests for infant head injury: CT head, skeletal survey, eye examination, blood counts and clotting",
+     "outcome": "CT shows a subdural haemorrhage. The referral is made.",
+     "vitals": {},
+     "best": true,
+     "note": "Objective documentation, report, standard workup."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The concern is reported, but the notes are incomplete.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Accuse the parents",
+     "outcome": "They refuse further care.",
+     "vitals": {},
+     "best": false,
+     "note": "Stay neutral; report through the right channel."
+    },
+    {
+     "text": "Write \"abused baby\" in the notes",
+     "outcome": "The notes become an opinion, not a record.",
+     "vitals": {},
+     "best": false,
+     "note": "Document what you see and hear."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "The parents",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "The parents ask why so many tests. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "These tests are standard for any baby with a head injury",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell them what you are doing and why, without accusing",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep them updated about his condition",
+        "grade": "correct"
+       },
+       {
+        "v": "\"We think you hurt him\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "These tests are standard for any baby with a head injury; Tell them what you are doing and why, without accusing; Keep them updated about his condition",
+     "outcome": "They accept the tests.",
+     "vitals": {},
+     "best": true,
+     "note": "Neutral, honest, non-judgemental."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "They are updated but unsure.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"We think you hurt him\"",
+     "outcome": "They become angry and the situation escalates.",
+     "vitals": {},
+     "best": false,
+     "note": "Stay neutral."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "The team",
+   "tag": "EC · Effective communication — team",
+   "label": "What you share",
+   "prompt": "How do you work with the team?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you share",
+      "opts": [
+       {
+        "v": "ISBAR to the PICU with the facts",
+        "grade": "correct"
+       },
+       {
+        "v": "Share the concern with the child-protection team",
+        "grade": "correct"
+       },
+       {
+        "v": "Check whether there are other children at home",
+        "grade": "correct"
+       },
+       {
+        "v": "Discuss the case in the corridor with other staff",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "ISBAR to the PICU with the facts; Share the concern with the child-protection team; Check whether there are other children at home",
+     "outcome": "The team is aligned.",
+     "vitals": {},
+     "best": true,
+     "note": "Facts, confidentiality, safety of siblings."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The team is partly informed.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Discuss the case in the corridor with other staff",
+     "outcome": "Confidentiality is breached.",
+     "vitals": {},
+     "best": false,
+     "note": "Share only with those who need to know."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "CT and PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "He needs CT and the PICU. What do you plan?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Doctor and nurse escort; monitoring; airway kit",
+        "grade": "correct"
+       },
+       {
+        "v": "Seizure drug ready",
+        "grade": "correct"
+       },
+       {
+        "v": "Head midline throughout",
+        "grade": "correct"
+       },
+       {
+        "v": "Hand over the documentation and the child-protection referral",
+        "grade": "correct"
+       },
+       {
+        "v": "Send him with the parents only",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Doctor and nurse escort; monitoring; airway kit; Seizure drug ready; Head midline throughout; Hand over the documentation and the child-protection referral",
+     "outcome": "He reaches the PICU safely.",
+     "vitals": {},
+     "best": true,
+     "note": "Skilled escort and full handover."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He arrives, but the referral is not handed over.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Send him with the parents only",
+     "outcome": "He seizes on the way.",
+     "vitals": {
+      "spo2": 82
+     },
+     "best": false,
+     "note": "Skilled escort."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What made you worried about non-accidental injury?",
+  "How do you document objectively?",
+  "What is your duty to report?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Seizure, drowsiness and bulging fontanelle = serious head injury; bruises and a changing story raise concern."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Stabilise first."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Document objectively; report through the child-protection pathway; standard tests."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Neutral and honest."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Facts, confidentiality, siblings."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Skilled escort and full handover."
+  }
+ ],
+ "references": [
+  "NICE guideline CG89: child maltreatment — when to suspect.",
+  "TEN-4 FACESp bruising clinical decision rule (Pierce et al., 2021).",
+  "IAP ICC PCCN Module 12: ethics, child protection and communication."
+ ],
+ "ending": {
+  "smooth": "Ayaan recovers in the PICU; the child-protection team takes the next steps.",
+  "detour": "Ayaan survives, but with a longer stay."
+ },
+ "endClip": false
+}

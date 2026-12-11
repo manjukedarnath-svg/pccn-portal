@@ -1,0 +1,539 @@
+{
+ "id": "s7",
+ "module": "06",
+ "title": "The 3 am Ventilator Alarm",
+ "subtitle": "8-month-old on a ventilator who suddenly desaturates",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "8 months",
+  "weight": "7 kg",
+  "sex": "boy"
+ },
+ "stem": "PICU, 3:05 am. Kabir, 8 months, has bronchiolitis and is on day 3 of ventilation. Cuffed 3.5 tube, 10.5 cm at the lip; pressure control. The ventilator alarms: high pressure, low tidal volume.",
+ "parent": "\"He was moving his arms a lot a few minutes ago. Is the machine broken?\"",
+ "vitals": {
+  "hr": 182,
+  "rr": 30,
+  "spo2": 78,
+  "bp": "84/50",
+  "crt": 3,
+  "temp": 37.6,
+  "avpu": "P",
+  "note": "Pale and mottled, chest barely moving. SpO₂ 78% and falling; HR 182. Tidal volume 15 mL, was 50 mL. Capnography trace almost flat."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable, life-threatening — respiratory: acute deterioration on the ventilator",
+     "vitals": {},
+     "outcome": "You call for help and go straight to DOPE.",
+     "best": true,
+     "note": "A sudden fall in tidal volume and SpO₂ with a flat capnography trace is a ventilation failure until proven otherwise."
+    },
+    {
+     "text": "Unstable — circulation: shock, give a bolus",
+     "vitals": {
+      "spo2": 70
+     },
+     "outcome": "The bolus runs. His chest still does not move; SpO₂ 70%.",
+     "best": false,
+     "note": "The problem is that air is not getting in."
+    },
+    {
+     "text": "Unstable — neurological: he is agitated, give more sedation",
+     "vitals": {
+      "spo2": 65,
+      "hr": 120
+     },
+     "outcome": "Sedation is given. SpO₂ 65%, HR 120.",
+     "best": false,
+     "note": "Sedation does not fix a blocked or displaced tube."
+    },
+    {
+     "text": "Stable — probe artefact; silence the alarm and reposition the probe",
+     "vitals": {
+      "spo2": 60,
+      "hr": 90
+     },
+     "outcome": "The alarm is silenced. Two minutes later HR is 90.",
+     "best": false,
+     "note": "Never silence an alarm without looking at the child."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Respiratory: acute deterioration on the ventilator",
+   "must": [
+    "respiratory",
+    "DOPE"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "DOPE",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Call for help",
+        "grade": "correct"
+       },
+       {
+        "v": "Disconnect from the ventilator and hand-ventilate with 100% oxygen",
+        "grade": "correct"
+       },
+       {
+        "v": "DOPE: check tube Displacement (length at lip), Obstruction (pass a 7 Fr suction catheter), Pneumothorax (chest rise, breath sounds), Equipment",
+        "grade": "correct"
+       },
+       {
+        "v": "Watch the capnography and chest rise with each breath",
+        "grade": "correct"
+       },
+       {
+        "v": "Increase the ventilator pressure",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Turn up the FiO₂ and wait",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Call for help; Disconnect from the ventilator and hand-ventilate with 100% oxygen; DOPE: check tube Displacement (length at lip), Obstruction (pass a 7 Fr suction catheter), Pneumothorax (chest rise, breath sounds), Equipment; Watch the capnography and chest rise with each breath",
+     "outcome": "Hand-ventilating is hard; the chest barely rises. The tube is at 10.5 cm. The suction catheter will not pass beyond 6 cm: the tube is blocked.",
+     "vitals": {
+      "spo2": 72,
+      "hr": 150
+     },
+     "best": true,
+     "note": "DOPE: Displacement, Obstruction, Pneumothorax, Equipment. Hand-ventilating removes the ventilator from the question."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Some of DOPE is checked, but the tube is not suctioned.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Increase the ventilator pressure",
+     "outcome": "Pressure goes up; the volume does not. The child is no better.",
+     "vitals": {},
+     "best": false,
+     "note": "When the cause is not known, take the ventilator out of the equation and hand-ventilate."
+    },
+    {
+     "text": "Turn up the FiO₂ and wait",
+     "outcome": "SpO₂ continues to fall.",
+     "vitals": {
+      "spo2": 66
+     },
+     "best": false,
+     "note": "More oxygen does not help if no gas reaches the lungs."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Blocked tube",
+   "tag": "R · Reassessment",
+   "label": "Your next step",
+   "prompt": "The tube is blocked. What now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your next step",
+      "opts": [
+       {
+        "v": "Tell the team: \"The tube is blocked — we need to change it\"",
+        "grade": "correct"
+       },
+       {
+        "v": "Remove the tube and bag-mask ventilate with an OPA if needed",
+        "grade": "correct"
+       },
+       {
+        "v": "Prepare a new 3.5 cuffed tube and a 3.0 for re-intubation, with SOAPME",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep flushing saline down the tube",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give a salbutamol nebuliser through the circuit",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Tell the team: \"The tube is blocked — we need to change it\"; Remove the tube and bag-mask ventilate with an OPA if needed; Prepare a new 3.5 cuffed tube and a 3.0 for re-intubation, with SOAPME",
+     "outcome": "The tube comes out with a thick plug inside. Bag-mask brings SpO₂ to 92%; he is re-intubated with a 3.5 tube and capnography confirms. SpO₂ 95%, HR 148.",
+     "vitals": {
+      "spo2": 95,
+      "hr": 148,
+      "crt": 2,
+      "avpu": "P"
+     },
+     "best": true,
+     "note": "If the catheter will not pass and you cannot ventilate, the tube comes out."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The decision to remove the tube is slow; SpO₂ hovers at 70% for two minutes.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Keep flushing saline down the tube",
+     "outcome": "Saline floods in; nothing comes out. SpO₂ 55%.",
+     "vitals": {
+      "spo2": 55,
+      "hr": 80
+     },
+     "best": false,
+     "note": "A blocked tube that a catheter cannot clear must come out."
+    },
+    {
+     "text": "Give a salbutamol nebuliser through the circuit",
+     "outcome": "The drug cannot pass a blocked tube.",
+     "vitals": {
+      "spo2": 58
+     },
+     "best": false,
+     "note": "This is a mechanical obstruction, not bronchospasm."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "His mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "His mother is frightened. What do you say?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "A plug of mucus blocked his breathing tube; we have replaced it and he is breathing well on the machine again",
+        "grade": "correct"
+       },
+       {
+        "v": "Offer for her to stay and hold his hand",
+        "grade": "correct"
+       },
+       {
+        "v": "Say \"it is nothing\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "A plug of mucus blocked his breathing tube; we have replaced it and he is breathing well on the machine again; Offer for her to stay and hold his hand",
+     "outcome": "She holds his hand and asks how to help.",
+     "vitals": {},
+     "best": true,
+     "note": "Simple, honest, and keep her close."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She is told it is fixed but not what happened.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Say \"it is nothing\"",
+     "outcome": "She saw the alarms and stops trusting what you tell her.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest in simple words."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "Prevention",
+   "tag": "EC · Effective communication — team",
+   "label": "What you check",
+   "prompt": "How do you stop it happening again?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you check",
+      "opts": [
+       {
+        "v": "Check that the humidifier is working and the circuit temperature is set",
+        "grade": "correct"
+       },
+       {
+        "v": "Suction only when indicated, with the correct catheter size and depth",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep an intubation tray and a spare tube at the bedside",
+        "grade": "correct"
+       },
+       {
+        "v": "Report it in the unit's incident system",
+        "grade": "correct"
+       },
+       {
+        "v": "Suction every hour as routine with saline each time",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Check that the humidifier is working and the circuit temperature is set; Suction only when indicated, with the correct catheter size and depth; Keep an intubation tray and a spare tube at the bedside; Report it in the unit's incident system",
+     "outcome": "The humidifier had been switched off at the last circuit change; it is turned on and the event is reported.",
+     "vitals": {},
+     "best": true,
+     "note": "Humidification, suction only when needed, bedside tray."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The tube is replaced, but the cause is not found.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Suction every hour as routine with saline each time",
+     "outcome": "More secretions and more desaturations.",
+     "vitals": {},
+     "best": false,
+     "note": "Routine saline flushes are not recommended."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "Handover",
+   "tag": "T · Transport",
+   "label": "Your handover",
+   "prompt": "At 8 am you hand over to the day nurse. What do you include?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your handover",
+      "opts": [
+       {
+        "v": "ISBAR: the event, the new tube size and length at the lips, the plug, and the humidifier fault",
+        "grade": "correct"
+       },
+       {
+        "v": "Current ventilator settings, SpO₂ and capnography",
+        "grade": "correct"
+       },
+       {
+        "v": "The suction plan and the bedside airway kit",
+        "grade": "correct"
+       },
+       {
+        "v": "\"Quiet night, nothing much\"",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "ISBAR: the event, the new tube size and length at the lips, the plug, and the humidifier fault; Current ventilator settings, SpO₂ and capnography; The suction plan and the bedside airway kit",
+     "outcome": "The day nurse knows exactly what happened and what to watch.",
+     "vitals": {},
+     "best": true,
+     "note": "A structured handover passes on the risks."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The handover misses the tube length.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "\"Quiet night, nothing much\"",
+     "outcome": "The day team does not know about the tube change.",
+     "vitals": {},
+     "best": false,
+     "note": "A tube change is critical information."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What did the ventilator and monitor show that pointed to a tube problem?",
+  "Go through DOPE: which part found the cause?",
+  "What failed upstream, and how will it be prevented?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "A sudden fall in tidal volume and SpO₂ with a flat capnography trace = a tube or ventilation problem."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "Disconnect and hand-ventilate with 100% oxygen, then DOPE."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "A catheter that will not pass + you cannot ventilate = the tube comes out."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Honest, simple, and keep them close."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Humidify, suction only when indicated, keep the airway tray ready, report."
+  },
+  {
+   "k": "T",
+   "h": "Handover",
+   "t": "ISBAR with the event, tube size and length, and the plan."
+  }
+ ],
+ "references": [
+  "AHA PALS Provider Manual 2020: DOPE mnemonic for the intubated child who deteriorates.",
+  "IAP ICC PCCN Module 06: mechanical ventilation."
+ ],
+ "ending": {
+  "smooth": "Kabir is weaned over the next two days and extubated without problems.",
+  "detour": "Kabir recovers, but the long period of low oxygen means a slower wean."
+ },
+ "endClip": false
+}

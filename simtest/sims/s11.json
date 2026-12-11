@@ -1,0 +1,556 @@
+{
+ "id": "s11",
+ "module": "09",
+ "title": "The Two-Wheeler Crash",
+ "subtitle": "9-year-old pillion rider with chest and abdominal injuries",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "9 years",
+  "weight": "28 kg",
+  "sex": "boy"
+ },
+ "stem": "Emergency department, 6:45 pm. Vikram, 9 years, was a pillion rider without a helmet when the two-wheeler hit a car. The ambulance brings him in on a spinal board with a collar. You are part of the trauma team.",
+ "parent": "\"He was thrown about 5 metres. He was crying at the scene, now he is quieter. We gave oxygen; no IV line yet.\"",
+ "vitals": {
+  "hr": 150,
+  "rr": 30,
+  "spo2": 95,
+  "bp": "86/50",
+  "crt": 4,
+  "temp": 36.0,
+  "avpu": "V",
+  "note": "GCS 13, pale, cold hands. Bruising on the left chest and left upper abdomen; abdomen tender. HR 150, BP 86/50, CRT 4 seconds. RR 30, SpO₂ 95% on oxygen, equal air entry."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable — respiratory: chest injury, prepare a chest drain",
+     "vitals": {
+      "bp": "80/46"
+     },
+     "outcome": "You set up a drain tray. His BP falls to 80/46.",
+     "best": false,
+     "note": "Air entry is equal and SpO₂ is 95%. The threat is bleeding."
+    },
+    {
+     "text": "Unstable, life-threatening — circulation: haemorrhagic shock",
+     "vitals": {},
+     "outcome": "You alert the trauma team leader and start the massive bleeding pathway.",
+     "best": true,
+     "note": "HR 150, CRT 4 seconds and SBP 86 after trauma = haemorrhagic shock; the left upper abdomen suggests a spleen injury."
+    },
+    {
+     "text": "Unstable — neurological: head injury, send him for CT first",
+     "vitals": {
+      "bp": "72/40",
+      "hr": 162
+     },
+     "outcome": "He goes to CT and his BP falls to 72/40 on the scanner table.",
+     "best": false,
+     "note": "An unstable child does not go to CT before resuscitation."
+    },
+    {
+     "text": "Stable — crying child; observe",
+     "vitals": {
+      "bp": "78/44"
+     },
+     "outcome": "He becomes quieter and paler; BP 78/44.",
+     "best": false,
+     "note": "Becoming quiet after trauma is a warning sign."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Circulation: haemorrhagic shock",
+   "must": [
+    "haemorrhagic shock"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Circulation"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "Primary survey",
+   "tag": "I · Intervention",
+   "label": "Your actions",
+   "prompt": "What do you do now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Check for catastrophic external bleeding; jaw thrust with manual in-line stabilisation, no head tilt",
+        "grade": "correct"
+       },
+       {
+        "v": "Oxygen 15 L/min; two large-bore IV lines or IO",
+        "grade": "correct"
+       },
+       {
+        "v": "Bloods: cross-match, FBC, coagulation, gas, glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Warmed blood 10 mL/kg (280 mL); crystalloid no more than 20 mL/kg in total",
+        "grade": "correct"
+       },
+       {
+        "v": "Tranexamic acid 15 mg/kg (420 mg) over 10 minutes, within 3 hours of injury",
+        "grade": "correct"
+       },
+       {
+        "v": "Keep him warm: blankets and warmed fluids",
+        "grade": "correct"
+       },
+       {
+        "v": "Remove the collar to examine the neck",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Give 60 mL/kg of saline",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Check for catastrophic external bleeding; jaw thrust with manual in-line stabilisation, no head tilt; Oxygen 15 L/min; two large-bore IV lines or IO; Bloods: cross-match, FBC, coagulation, gas, glucose; Warmed blood 10 mL/kg (280 mL); crystalloid no more than 20 mL/kg in total; Tranexamic acid 15 mg/kg (420 mg) over 10 minutes, within 3 hours of injury; Keep him warm: blankets and warmed fluids",
+     "outcome": "Two IV lines in; bloods sent; warmed O-negative blood 280 mL and tranexamic acid given by 7:00 pm. HR 140, BP 90/54.",
+     "vitals": {
+      "hr": 140,
+      "bp": "90/54"
+     },
+     "best": true,
+     "note": "<C>ABCDE: haemorrhage control, spine protection, access, blood early, TXA, keep warm."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Some steps are done, but blood is not yet started.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Remove the collar to examine the neck",
+     "outcome": "His neck is moved without protection.",
+     "vitals": {},
+     "best": false,
+     "note": "Keep in-line stabilisation until the spine is cleared."
+    },
+    {
+     "text": "Give 60 mL/kg of saline",
+     "outcome": "His blood thins out; he oozes from the IV sites.",
+     "vitals": {
+      "temp": 35.0
+     },
+     "best": false,
+     "note": "Cap crystalloid at 20 mL/kg, then blood products."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "After the first blood",
+   "tag": "R · Reassessment",
+   "label": "Your next step",
+   "prompt": "After 10 mL/kg of blood, HR is 145 and BP 84/48. FAST scan shows free fluid near the spleen. What now?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your next step",
+      "opts": [
+       {
+        "v": "Activate the massive transfusion protocol: plasma, platelets and red cells 1:1:1",
+        "grade": "correct"
+       },
+       {
+        "v": "Second 10 mL/kg of blood",
+        "grade": "correct"
+       },
+       {
+        "v": "Call the surgeon now",
+        "grade": "correct"
+       },
+       {
+        "v": "Monitor temperature, calcium and glucose",
+        "grade": "correct"
+       },
+       {
+        "v": "Give another 40 mL/kg of saline",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Start noradrenaline to raise BP",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Activate the massive transfusion protocol: plasma, platelets and red cells 1:1:1; Second 10 mL/kg of blood; Call the surgeon now; Monitor temperature, calcium and glucose",
+     "outcome": "The second blood and plasma go in. HR 128, BP 94/58. The surgeon decides on the theatre.",
+     "vitals": {
+      "hr": 128,
+      "bp": "94/58",
+      "crt": 3
+     },
+     "best": true,
+     "note": "Non-responding haemorrhagic shock: massive transfusion protocol and surgery."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Blood is given, but the surgeon is called late.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Give another 40 mL/kg of saline",
+     "outcome": "His haemoglobin falls and he becomes cold.",
+     "vitals": {
+      "temp": 35.2
+     },
+     "best": false,
+     "note": "Crystalloid is capped; blood products now."
+    },
+    {
+     "text": "Start noradrenaline to raise BP",
+     "outcome": "His BP rises briefly but the bleeding continues.",
+     "vitals": {},
+     "best": false,
+     "note": "Vasopressors do not treat haemorrhage."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "His mother",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "His mother arrives. What do you do?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "Give her a staff member to stay with her",
+        "grade": "correct"
+       },
+       {
+        "v": "Explain: he has internal bleeding; he is getting blood and needs an operation",
+        "grade": "correct"
+       },
+       {
+        "v": "Ask her for his medical history and allergies",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell her it is all fine",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Give her a staff member to stay with her; Explain: he has internal bleeding; he is getting blood and needs an operation; Ask her for his medical history and allergies",
+     "outcome": "She signs the consent with the surgeon.",
+     "vitals": {},
+     "best": true,
+     "note": "Support person, honest update, AMPLE history."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "She is updated but left alone.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Tell her it is all fine",
+     "outcome": "She later feels lied to.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "The trauma team",
+   "tag": "EC · Effective communication — team",
+   "label": "How the team works",
+   "prompt": "How does the trauma team work best?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "How the team works",
+      "opts": [
+       {
+        "v": "A leader at the foot end; named roles",
+        "grade": "correct"
+       },
+       {
+        "v": "Closed-loop orders for blood and drugs",
+        "grade": "correct"
+       },
+       {
+        "v": "A recorder with times of blood, TXA and observations",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR to the surgeon and the PICU",
+        "grade": "correct"
+       },
+       {
+        "v": "Everyone talks at once",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "A leader at the foot end; named roles; Closed-loop orders for blood and drugs; A recorder with times of blood, TXA and observations; ISBAR to the surgeon and the PICU",
+     "outcome": "The team works calmly; doses and times are recorded.",
+     "vitals": {},
+     "best": true,
+     "note": "Leader, roles, closed loop, recorder."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Roles are mostly clear.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Everyone talks at once",
+     "outcome": "TXA is given twice.",
+     "vitals": {},
+     "best": false,
+     "note": "One leader, closed loop."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To theatre",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "He goes to theatre. What do you take?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Monitor, oxygen, suction and a bag-mask",
+        "grade": "correct"
+       },
+       {
+        "v": "Blood running through a warmer, more blood packed and ready",
+        "grade": "correct"
+       },
+       {
+        "v": "Spine protection maintained",
+        "grade": "correct"
+       },
+       {
+        "v": "Doctor and nurse escort; handover to the anaesthetist",
+        "grade": "correct"
+       },
+       {
+        "v": "Stop the blood for the move",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Monitor, oxygen, suction and a bag-mask; Blood running through a warmer, more blood packed and ready; Spine protection maintained; Doctor and nurse escort; handover to the anaesthetist",
+     "outcome": "He reaches theatre stable for the splenic surgery.",
+     "vitals": {},
+     "best": true,
+     "note": "Keep resuscitation going; full kit."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He arrives, but without the extra blood.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Stop the blood for the move",
+     "outcome": "His BP falls in the lift.",
+     "vitals": {
+      "bp": "76/42"
+     },
+     "best": false,
+     "note": "Keep resuscitation going in transit."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What told you this was haemorrhagic shock?",
+  "Why cap crystalloid at 20 mL/kg?",
+  "When is the massive transfusion protocol activated?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "Tachycardia, cold peripheries and low BP after trauma = haemorrhagic shock."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "<C>ABCDE; jaw thrust with in-line stabilisation; blood early; TXA within 3 hours; keep warm."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Not responding: MTP 1:1:1 and the surgeon."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Support person and honest updates."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Leader at the foot end, roles, closed loop, recorder."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Resuscitation continues in transit."
+  }
+ ],
+ "references": [
+  "ATLS 10th edition: paediatric trauma.",
+  "APLS 7th edition: the injured child.",
+  "IAP ICC PCCN Module 09: polytrauma and massive transfusion."
+ ],
+ "ending": {
+  "smooth": "Vikram's spleen is repaired; he goes home on day 7.",
+  "detour": "Vikram survives, but loses his spleen and has a longer recovery."
+ },
+ "endClip": false
+}

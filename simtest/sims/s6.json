@@ -1,0 +1,550 @@
+{
+ "id": "s6",
+ "module": "05",
+ "title": "The Failed Intubation",
+ "subtitle": "4-year-old with severe pneumonia whose first intubation attempt fails",
+ "duration": "12–15 min",
+ "draft": "Draft for faculty review — not live",
+ "patient": {
+  "age": "4 years",
+  "weight": "16 kg",
+  "sex": "girl"
+ },
+ "stem": "Paediatric emergency, 2:30 am. Diya, 4 years, has severe pneumonia and has been on a non-rebreather mask for an hour. She is tiring. The doctor decides to intubate her; you are the airway nurse.",
+ "parent": "\"She has not slept for two nights. Now she is not even crying. Why is she so quiet?\"",
+ "vitals": {
+  "hr": 168,
+  "rr": 44,
+  "spo2": 84,
+  "bp": "96/58",
+  "crt": 2,
+  "temp": 39.0,
+  "avpu": "V",
+  "note": "Drowsy, responds to voice only. RR 62, falling to 40 with pauses; head bobbing, severe recessions. SpO₂ 84% on 15 L/min oxygen. HR 168, CRT 2 seconds."
+ },
+ "decisions": [
+  {
+   "id": "d1",
+   "title": "Impression",
+   "tag": "D · Detection",
+   "prompt": "What is your impression?",
+   "options": [
+    {
+     "text": "Unstable, life-threatening — respiratory: respiratory failure",
+     "vitals": {},
+     "outcome": "You call for help and start preparing for intubation.",
+     "best": true,
+     "note": "Tiring, slowing breathing, drowsiness and SpO₂ 84% on high-flow oxygen = respiratory failure."
+    },
+    {
+     "text": "Unstable — circulation: septic shock, give a fluid bolus",
+     "vitals": {
+      "spo2": 80
+     },
+     "outcome": "A 20 mL/kg bolus runs in. Her breathing does not change and SpO₂ falls to 80%.",
+     "best": false,
+     "note": "Her CRT and BP are normal. The failing system is breathing."
+    },
+    {
+     "text": "Unstable — neurological: drowsy with fever, think meningitis",
+     "vitals": {
+      "spo2": 78,
+      "rr": 20
+     },
+     "outcome": "You prepare an LP tray. She stops breathing for 15 seconds.",
+     "best": false,
+     "note": "She is drowsy because of CO₂ and hypoxia. Support the breathing."
+    },
+    {
+     "text": "Stable — she is finally settling and sleeping",
+     "vitals": {
+      "spo2": 70,
+      "rr": 10,
+      "hr": 100
+     },
+     "outcome": "You dim the lights. Twenty minutes later she has a respiratory arrest.",
+     "best": false,
+     "note": "A falling RR in a tiring child is a sign of exhaustion, not improvement."
+    }
+   ],
+   "key": "Unstable · Life-threatening · Respiratory: respiratory failure",
+   "must": [
+    "respiratory failure"
+   ],
+   "clip": false,
+   "pick": {
+    "groups": [
+     {
+      "id": "stab",
+      "label": "Stable or unstable?",
+      "opts": [
+       "Stable",
+       "Unstable"
+      ]
+     },
+     {
+      "id": "threat",
+      "label": "Life-threatening or not?",
+      "opts": [
+       "Life-threatening",
+       "Non-life-threatening"
+      ]
+     },
+     {
+      "id": "sys",
+      "label": "Which system is affected?",
+      "opts": [
+       "Respiratory",
+       "Circulation",
+       "Neurological"
+      ]
+     }
+    ],
+    "map": [
+     {
+      "when": {
+       "stab": "Stable"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "threat": "Life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 0
+     },
+     {
+      "when": {
+       "threat": "Non-life-threatening",
+       "sys": "Respiratory"
+      },
+      "limb": 3
+     },
+     {
+      "when": {
+       "sys": "Circulation"
+      },
+      "limb": 1
+     },
+     {
+      "when": {
+       "sys": "Neurological"
+      },
+      "limb": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "title": "SOAPME",
+   "tag": "I · Intervention",
+   "label": "Your preparation",
+   "prompt": "Prepare for intubation. What do you get ready?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your preparation",
+      "opts": [
+       {
+        "v": "Suction: Yankauer connected and working",
+        "grade": "correct"
+       },
+       {
+        "v": "Oxygen: bag-valve-mask with PEEP valve; pre-oxygenate",
+        "grade": "correct"
+       },
+       {
+        "v": "Airway: laryngoscope checked, cuffed ETT 4.5 plus 4.0 and 5.0, stylet, OPA, LMA size 2 ready as backup",
+        "grade": "correct"
+       },
+       {
+        "v": "Pharmacy: induction drug and muscle relaxant drawn up and labelled, plus atropine and a fluid bolus",
+        "grade": "correct"
+       },
+       {
+        "v": "Monitoring: SpO₂, ECG, BP cycling and waveform capnography connected",
+        "grade": "correct"
+       },
+       {
+        "v": "Equipment and position: shoulder roll not needed at 4 years; sniffing position",
+        "grade": "correct"
+       },
+       {
+        "v": "Uncuffed ETT 6.5 only",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "No backup airway: the doctor is experienced",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Suction: Yankauer connected and working; Oxygen: bag-valve-mask with PEEP valve; pre-oxygenate; Airway: laryngoscope checked, cuffed ETT 4.5 plus 4.0 and 5.0, stylet, OPA, LMA size 2 ready as backup; Pharmacy: induction drug and muscle relaxant drawn up and labelled, plus atropine and a fluid bolus; Monitoring: SpO₂, ECG, BP cycling and waveform capnography connected; Equipment and position: shoulder roll not needed at 4 years; sniffing position",
+     "outcome": "Everything is laid out and checked; she is pre-oxygenated to SpO₂ 90%. The doctor starts the first attempt.",
+     "vitals": {
+      "spo2": 90
+     },
+     "best": true,
+     "note": "SOAPME before every intubation, with the backup airway ready."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Most kit is there, but one item is missing and someone runs to fetch it.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Uncuffed ETT 6.5 only",
+     "outcome": "The tube is too large; it will not pass the cords.",
+     "vitals": {},
+     "best": false,
+     "note": "Cuffed ETT size = age/4 + 3.5 = 4.5. Keep one size above and below."
+    },
+    {
+     "text": "No backup airway: the doctor is experienced",
+     "outcome": "When the attempt fails there is nothing ready.",
+     "vitals": {},
+     "best": false,
+     "note": "Always prepare the rescue: OPA, bag-mask and an LMA."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "The attempt fails",
+   "tag": "R · Reassessment",
+   "label": "Your actions",
+   "prompt": "Thirty seconds into the attempt, SpO₂ is 74% and HR 110. The tube is not in. What do you do?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your actions",
+      "opts": [
+       {
+        "v": "Say out loud: \"30 seconds, SpO₂ 74 — stop\"",
+        "grade": "correct"
+       },
+       {
+        "v": "Laryngoscope out; two-person bag-mask ventilation with an OPA and 100% oxygen",
+        "grade": "correct"
+       },
+       {
+        "v": "When re-oxygenated, second attempt by the most experienced person, or insert the LMA size 2",
+        "grade": "correct"
+       },
+       {
+        "v": "Confirm any airway with a capnography trace",
+        "grade": "correct"
+       },
+       {
+        "v": "Let the doctor keep trying until it is in",
+        "grade": "bad",
+        "limb": 2
+       },
+       {
+        "v": "Go straight to a surgical airway",
+        "grade": "bad",
+        "limb": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Say out loud: \"30 seconds, SpO₂ 74 — stop\"; Laryngoscope out; two-person bag-mask ventilation with an OPA and 100% oxygen; When re-oxygenated, second attempt by the most experienced person, or insert the LMA size 2; Confirm any airway with a capnography trace",
+     "outcome": "Bag-mask ventilation brings SpO₂ to 93%. The second attempt also fails, so an LMA size 2 goes in: good chest rise, capnography trace, SpO₂ 96%. The anaesthetist arrives and intubates through a planned approach.",
+     "vitals": {
+      "spo2": 96,
+      "hr": 150,
+      "rr": 24
+     },
+     "best": true,
+     "note": "Call the time, stop, oxygenate, then the next plan: experienced operator or LMA. Capnography confirms."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The attempt stops, but the next step is slow and SpO₂ stays in the 80s for two minutes.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Let the doctor keep trying until it is in",
+     "outcome": "SpO₂ 52% and HR 60. She needs CPR.",
+     "vitals": {
+      "spo2": 52,
+      "hr": 60
+     },
+     "best": false,
+     "note": "Abort an attempt at 30 seconds or at a fall in SpO₂; oxygenation comes before intubation."
+    },
+    {
+     "text": "Go straight to a surgical airway",
+     "outcome": "There is no need yet: she can be oxygenated with the bag-mask.",
+     "vitals": {},
+     "best": false,
+     "note": "Front-of-neck access is for can't intubate and can't oxygenate. She can be oxygenated."
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Her father",
+   "tag": "EC · Effective communication — parents",
+   "label": "What you say",
+   "prompt": "Her father saw the alarms from the doorway. What do you tell him?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "What you say",
+      "opts": [
+       {
+        "v": "Explain that she needed help with breathing; the first try did not work, so a different tube is helping her now",
+        "grade": "correct"
+       },
+       {
+        "v": "Tell him that a senior doctor is with her and you will update him after the next step",
+        "grade": "correct"
+       },
+       {
+        "v": "Say nothing went wrong",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Explain that she needed help with breathing; the first try did not work, so a different tube is helping her now; Tell him that a senior doctor is with her and you will update him after the next step",
+     "outcome": "He nods and waits outside with the social worker, who keeps him company.",
+     "vitals": {},
+     "best": true,
+     "note": "Honest and simple; tell him when the next update will come."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "He gets a short answer and is left unsure what happens next.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Say nothing went wrong",
+     "outcome": "He later hears from another family that there were problems.",
+     "vitals": {},
+     "best": false,
+     "note": "Be honest about what happened, in simple words."
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "Calling for help",
+   "tag": "EC · Effective communication — team",
+   "label": "How you escalate",
+   "prompt": "How do you escalate this difficult airway?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "How you escalate",
+      "opts": [
+       {
+        "v": "Call the anaesthetist or the most senior airway doctor early",
+        "grade": "correct"
+       },
+       {
+        "v": "ISBAR: \"Diya, 4 years, respiratory failure, failed intubation twice, LMA size 2 in, SpO₂ 96%, I need you to secure the airway now\"",
+        "grade": "correct"
+       },
+       {
+        "v": "Record the attempts, times and lowest SpO₂ in the notes",
+        "grade": "correct"
+       },
+       {
+        "v": "Wait for the morning shift",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Call the anaesthetist or the most senior airway doctor early; ISBAR: \"Diya, 4 years, respiratory failure, failed intubation twice, LMA size 2 in, SpO₂ 96%, I need you to secure the airway now\"; Record the attempts, times and lowest SpO₂ in the notes",
+     "outcome": "The anaesthetist arrives within 10 minutes with the clear picture.",
+     "vitals": {},
+     "best": true,
+     "note": "Early senior help, a crisp ISBAR and a written record."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "Help is called, but the message does not say how urgent it is.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Wait for the morning shift",
+     "outcome": "Two hours on an LMA; it displaces when she is moved.",
+     "vitals": {
+      "spo2": 82
+     },
+     "best": false,
+     "note": "A failed intubation needs senior help now."
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "To the PICU",
+   "tag": "T · Transport",
+   "label": "Your transfer plan",
+   "prompt": "She is now intubated. What do you need for the move to the PICU?",
+   "clip": false,
+   "pick": {
+    "multi": true,
+    "auto": true,
+    "best": 0,
+    "partial": 1,
+    "groups": [
+     {
+      "id": "g",
+      "label": "Your transfer plan",
+      "opts": [
+       {
+        "v": "Tube secured and its length at the lips recorded",
+        "grade": "correct"
+       },
+       {
+        "v": "Continuous capnography and SpO₂ throughout",
+        "grade": "correct"
+       },
+       {
+        "v": "Transport ventilator checked, with a bag-mask, suction, spare tubes and enough oxygen",
+        "grade": "correct"
+       },
+       {
+        "v": "Sedation running and a doctor and nurse escort",
+        "grade": "correct"
+       },
+       {
+        "v": "Disconnect the capnography to save time",
+        "grade": "bad",
+        "limb": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Tube secured and its length at the lips recorded; Continuous capnography and SpO₂ throughout; Transport ventilator checked, with a bag-mask, suction, spare tubes and enough oxygen; Sedation running and a doctor and nurse escort",
+     "outcome": "She arrives in the PICU with a secure tube, EtCO₂ trace throughout and SpO₂ 95%.",
+     "vitals": {},
+     "best": true,
+     "note": "Secure tube, capnography and full kit during every move."
+    },
+    {
+     "text": "Some correct elements, nothing unsafe (partial)",
+     "outcome": "The move is uneventful, but there was no spare tube on the trolley.",
+     "vitals": {},
+     "best": false,
+     "note": "Every correct element is needed here; look at what was left out."
+    },
+    {
+     "text": "Disconnect the capnography to save time",
+     "outcome": "In the lift the tube slips into the oesophagus and nobody notices for 3 minutes.",
+     "vitals": {
+      "spo2": 70
+     },
+     "best": false,
+     "note": "Capnography is the earliest warning of a displaced tube."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "What told you Diya was in respiratory failure, not improving?",
+  "When did you stop the attempt, and what came next?",
+  "What does SOAPME include?"
+ ],
+ "takeHome": [
+  {
+   "k": "D",
+   "h": "Detection",
+   "t": "A tiring child with a falling RR and drowsiness is in respiratory failure."
+  },
+  {
+   "k": "I",
+   "h": "Intervention",
+   "t": "SOAPME before every intubation; cuffed ETT = age/4 + 3.5; backup airway ready."
+  },
+  {
+   "k": "R",
+   "h": "Reassessment",
+   "t": "Stop at 30 seconds or a fall in SpO₂; oxygenate; second attempt or LMA; capnography."
+  },
+  {
+   "k": "EC",
+   "h": "Parents",
+   "t": "Honest, simple, and say when the next update will come."
+  },
+  {
+   "k": "EC",
+   "h": "Team",
+   "t": "Call senior airway help early; ISBAR; record the attempts."
+  },
+  {
+   "k": "T",
+   "h": "Transport",
+   "t": "Secure tube, capnography, spare tube and full kit."
+  }
+ ],
+ "references": [
+  "Difficult Airway Society / APA / RCoA paediatric difficult airway guidelines (unanticipated difficult intubation in children).",
+  "AHA PALS Provider Manual 2020: advanced airway management.",
+  "IAP ICC PCCN Module 05: procedures and airway management."
+ ],
+ "ending": {
+  "smooth": "Diya is ventilated for four days and is extubated well.",
+  "detour": "Diya reaches the PICU, but the periods of low oxygen mean an anxious first day."
+ },
+ "endClip": false
+}
