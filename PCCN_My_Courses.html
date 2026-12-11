@@ -1944,18 +1944,24 @@ var PCCN_MODULES = [
   window.PCCN_RENDER_EXTRAS = renderExtras;
 
   var WS = null; /* progress.workshop from the account, written by the PCCN Essentials app */
+  function finalState(){ /* online final exam, saved by PCCN_Final_Exam.html (this device; the account copy is pulled in there) */
+    try { var f = JSON.parse(localStorage.getItem('pccn_final_v1') || 'null'); if (!f || !f.attempts || !f.attempts.length) return null;
+      var b = f.attempts.reduce(function(x, a){ return !x || a.score > x.score ? a : x; }, null);
+      return { pass: f.attempts.some(function(a){ return a.pass; }), tries: f.attempts.length, best: b.pct + '%' }; } catch(e) { return null; }
+  }
   function renderPathway(){
+  var FX = finalState();
   var trackerList = document.getElementById('trackerList'); trackerList.innerHTML = '';
   var wsDone = !!(WS && WS.pass);
   var pathway = [
     { title:'Pre-test &gt; 50%', status:'Not yet available' },
     { title:'70% attendance', status:'Not yet available' },
     { title:'Hands-on workshop', status: wsDone ? 'Completed · ' + (WS.date || '') + (WS.venue ? ' · ' + WS.venue : '') : WS ? 'Attended · post-test ' + WS.pct + '% (50% needed)' : 'Find a workshop in the PCCN Essentials app', done: wsDone },
-    { title:'Final exam &gt; 50%', status: completeCount >= 12 ? 'All modules complete' : 'Not yet available' },
-    { title:'Course certificate', status: (completeCount >= 12 && wsDone) ? 'Ready to issue' : 'Needs all 12 modules and the workshop', done: completeCount >= 12 && wsDone }
+    { title:'Final exam: online MCQ 80% + OSCE', status: FX && FX.pass ? 'Online MCQ passed · ' + FX.best + ' · OSCE in person' : FX && FX.tries ? 'Online MCQ ' + FX.tries + ' of 2 attempts used · best ' + FX.best + ' · <a href="PCCN_Final_Exam.html">Open</a>' : completeCount >= 12 ? 'Open now: <a href="PCCN_Final_Exam.html">Start the final exam</a>' : 'Opens when all 12 modules are passed · <a href="PCCN_Final_Exam.html">Details</a>', done: !!(FX && FX.pass) },
+    { title:'Course certificate', status: (completeCount >= 12 && wsDone && FX && FX.pass) ? 'Online parts complete · issued after the OSCE is passed' : 'Needs all 12 modules, the workshop, the final MCQ and the OSCE', done: false }
   ];
   pathway.forEach(function(s, i){
-    var done = s.done || (i === 3 && completeCount >= 12);
+    var done = !!s.done;
     var row = document.createElement('div');
     row.className = 'tracker-step';
     row.innerHTML =

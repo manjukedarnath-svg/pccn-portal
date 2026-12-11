@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Certification Exam — PCCN Certificate Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pccn-styles.css">
+<style>
+body{background:#FBF8FA;font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2C0E4F;margin:0;display:flex;flex-direction:column;min-height:100vh;}
+.fx-head{background:linear-gradient(135deg,#2C0E4F,#1F0938);color:#fff;padding:40px 24px 34px;}
+.fx-head-inner,.fx-wrap{max-width:1000px;margin:0 auto;}
+.fx-eb{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#F7A8CB;}
+.fx-head h1{font:700 clamp(1.6rem,3.4vw,2.3rem)/1.2 Poppins,sans-serif;color:#fff;margin:8px 0 6px;}
+.fx-head p{margin:0;color:#E3D2EE;max-width:720px;line-height:1.55;}
+.fx-wrap{padding:26px 24px 60px;width:100%;box-sizing:border-box;flex:1;}
+.fx-card{background:#fff;border:1px solid #EEE4EC;border-radius:18px;padding:24px 26px;margin:0 0 18px;}
+.fx-card h2{margin:0 0 10px;font:700 1.3rem Poppins,sans-serif;color:#1F0938;}
+.fx-card p{line-height:1.6;color:#4A3860;margin:0 0 10px;}
+.fx-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px;}
+.fx-fact{background:#F6F0F5;border-radius:12px;padding:12px 14px;}
+.fx-fact b{display:block;font-size:1.25rem;color:#1F0938;}
+.fx-fact span{font-size:.8rem;color:#6B5D82;}
+.fx-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:12px 0;}
+.fx-mod{border-radius:10px;padding:8px 10px;font-size:.82rem;font-weight:600;border:1px solid #EEE4EC;}
+.fx-mod.ok{background:#EBF8F4;color:#0F7159;border-color:#BFE6DA;}
+.fx-mod.no{background:#FBEAF2;color:#A81F5B;border-color:#F2C6DA;}
+.fx-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#D6246E;color:#fff;font:700 .95rem Poppins,sans-serif;text-decoration:none;border:none;cursor:pointer;}
+.fx-btn[disabled]{background:#C9B8CF;cursor:not-allowed;}
+.fx-btn.ghost{background:#fff;color:#1F0938;border:1.5px solid #1F0938;}
+.fx-btn.small{padding:8px 14px;font-size:.85rem;}
+.fx-note{background:#FBF1E4;border-left:5px solid #D4882A;border-radius:10px;padding:12px 16px;margin:12px 0;color:#5A3A08;font-size:.92rem;line-height:1.55;}
+.fx-bar{position:sticky;top:0;z-index:50;background:#1F0938;color:#fff;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-radius:0 0 14px 14px;}
+.fx-bar .t{font:700 1.15rem Poppins,sans-serif;font-variant-numeric:tabular-nums;}
+.fx-bar .t.low{color:#FFB3CF;}
+.fx-bar .sp{flex:1;}
+.fx-q{font-size:1.08rem;font-weight:600;line-height:1.5;margin:6px 0 16px;color:#1F0938;}
+.fx-qmeta{font-size:.8rem;color:#8A7796;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+.fx-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid #EEE4EC;border-radius:12px;padding:12px 14px;margin:0 0 10px;font:500 .98rem/1.45 Poppins,sans-serif;color:#2C0E4F;cursor:pointer;}
+.fx-opt:hover{border-color:#D8C2E0;}
+.fx-opt.on{border-color:#D6246E;background:#FBEAF2;}
+.fx-opt .L{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#F6F0F5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;}
+.fx-opt.on .L{background:#D6246E;color:#fff;}
+.fx-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:12px;}
+.fx-cell{height:34px;border-radius:8px;border:1px solid #EEE4EC;background:#fff;font:600 .8rem Poppins,sans-serif;color:#6B5D82;cursor:pointer;}
+.fx-cell.ans{background:#2C0E4F;color:#fff;border-color:#2C0E4F;}
+.fx-cell.flag{box-shadow:inset 0 -4px 0 #E39A1F;}
+.fx-cell.cur{outline:2px solid #D6246E;outline-offset:1px;}
+table.fx-t{width:100%;border-collapse:collapse;font-size:.9rem;}
+table.fx-t th,table.fx-t td{text-align:left;padding:8px 6px;border-bottom:1px solid #F3EAF1;}
+table.fx-t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.fx-big{font:700 2.6rem Poppins,sans-serif;margin:4px 0;}
+.pass{color:#0F7159;} .fail{color:#A81F5B;}
+.fx-rev{border-top:1px solid #F3EAF1;padding:14px 0;}
+.fx-rev .ok{color:#0F7159;font-weight:600;} .fx-rev .bad{color:#A81F5B;font-weight:600;}
+.fx-rev .why{color:#4A3860;font-size:.92rem;margin-top:6px;}
+.fx-osce li{margin:0 0 8px;line-height:1.5;}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<nav class="pccn-nav dark">
+  <div class="pccn-nav-inner">
+    <a href="PCCN_Landing_Page.html" class="pccn-brand" style="text-decoration:none;">
+      <span class="pccn-brand-mark">P</span>
+      <span class="pccn-brand-word"><b style="color:var(--pink);">PCCN</b><span>Certificate Course</span></span>
+    </a>
+    <div class="pccn-nav-links">
+      <a href="PCCN_Landing_Page.html">Home</a>
+      <a href="PCCN_Course_Hub.html">Curriculum</a>
+      <a href="PCCN_My_Courses.html">My Courses</a>
+    </div>
+    <div class="pccn-nav-actions" id="navAuthArea"></div>
+  </div>
+</nav>
+<script src="pccn-nav.js"></script>
+
+<header class="fx-head" id="fxHead">
+  <div class="fx-head-inner">
+    <div class="fx-eb">PCCN Certificate Course</div>
+    <h1>Final Certification Exam</h1>
+    <p>The course certificate needs both parts: the online MCQ exam on this page (80% to pass) and the OSCE circuit in person (every station passed).</p>
+  </div>
+</header>
+
+<main class="fx-wrap">
+
+  <!-- intro / eligibility -->
+  <section id="vIntro">
+    <div class="fx-card">
+      <h2>Online MCQ exam</h2>
+      <div class="fx-facts">
+        <div class="fx-fact"><b>120</b><span>single-best-answer questions</span></div>
+        <div class="fx-fact"><b>150 min</b><span>time limit, runs once started</span></div>
+        <div class="fx-fact"><b>80%</b><span>pass mark (96 of 120)</span></div>
+        <div class="fx-fact"><b>2</b><span>attempts: the exam and one retake</span></div>
+      </div>
+      <p style="margin-top:12px;">Questions are drawn from all 12 sections in the curriculum blueprint and come in a random order. You can move between questions and flag any to come back to. The exam submits itself when the time runs out. Your place is saved on this device if the page closes.</p>
+    </div>
+
+    <div class="fx-card" id="eligCard">
+      <h2>Eligibility</h2>
+      <p id="eligText">Checking your module results…</p>
+      <div class="fx-mods" id="eligMods"></div>
+      <p id="wsText" style="font-size:.9rem;color:#6B5D82;"></p>
+      <div id="attemptText"></div>
+      <div class="fx-nav">
+        <button class="fx-btn" id="startBtn" disabled>Start the exam</button>
+        <a class="fx-btn ghost" href="PCCN_My_Courses.html">Back to My Courses</a>
+      </div>
+      <div class="fx-note hidden" id="previewNote">You are signed in as a course admin, so you can open the exam to review it. Answers in preview are not saved to any account.</div>
+    </div>
+
+    <div class="fx-card">
+      <h2>OSCE circuit (in person)</h2>
+      <p>12 stations, one for each section: 8 minutes per station and 2 minutes to rotate, about 2 hours. Each station is scored on a checklist; you need 80% on every station. One re-sit is allowed, for failed stations only. Faculty record OSCE results; dates are announced with the workshops.</p>
+      <ol class="fx-osce" id="osceList"></ol>
+    </div>
+  </section>
+
+  <!-- exam -->
+  <section id="vExam" class="hidden">
+    <div class="fx-bar">
+      <span class="t" id="tLeft">150:00</span>
+      <span id="tCount">0 of 120 answered</span>
+      <span class="sp"></span>
+      <button class="fx-btn small ghost" id="gridToggle" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5);">All questions</button>
+      <button class="fx-btn small" id="submitBtn">Submit</button>
+    </div>
+    <div class="fx-card hidden" id="gridCard">
+      <div style="font-size:.85rem;color:#6B5D82;">Dark = answered · orange line = flagged</div>
+      <div class="fx-grid" id="grid"></div>
+    </div>
+    <div class="fx-card" style="margin-top:16px;">
+      <div class="fx-qmeta" id="qMeta"></div>
+      <div class="fx-q" id="qText"></div>
+      <div id="qOpts"></div>
+      <div class="fx-nav">
+        <button class="fx-btn ghost" id="prevBtn">Previous</button>
+        <button class="fx-btn" id="nextBtn">Next</button>
+        <button class="fx-btn ghost" id="flagBtn">Flag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="vResult" class="hidden">
+    <div class="fx-card">
+      <div class="fx-qmeta" id="rMeta"></div>
+      <div class="fx-big" id="rScore"></div>
+      <p id="rMsg"></p>
+      <div class="fx-nav" id="rActions"></div>
+    </div>
+    <div class="fx-card">
+      <h2>Score by section</h2>
+      <p style="font-size:.9rem;">Use this to plan revision: go back to the module for any section well under 80%.</p>
+      <table class="fx-t" id="rTable"></table>
+    </div>
+    <div class="fx-card hidden" id="reviewCard">
+      <h2>Answer review</h2>
+      <div id="review"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="pccn-firebase-config.js"></script>
+<script src="pccn-auth.js"></script>
+<script src="pccn-gate.js"></script>
+<script src="pccn-final-bank.js"></script>
+<script>
+(function(){
+  var BANK = window.PCCN_FINAL_BANK || [];
+  var DURATION_MIN = 150, PASS_FRACTION = 0.8, MAX_ATTEMPTS = 2, KEY = 'pccn_final_v1';
+  /* curriculum blueprint (PCCN_Curriculum.xlsx, Final Exam - MCQ tab) */
+  var SECTIONS = [
+    { s:1,  title:'Foundations & Systematic Assessment', n:7 },
+    { s:2,  title:'Respiratory Care', n:11 },
+    { s:3,  title:'Shock, Hemodynamics, Sepsis & Cardiac ICU Care', n:13 },
+    { s:4,  title:'Arrhythmias, BLS & Resuscitation (PALS)', n:11 },
+    { s:5,  title:'Neurological Emergencies', n:8 },
+    { s:6,  title:'Trauma, Toxicology & Special Populations', n:14 },
+    { s:7,  title:'Safe Transport Practices', n:6 },
+    { s:8,  title:'Renal, Metabolic & Extracorporeal Therapies', n:13 },
+    { s:9,  title:'Infection Control & Quality', n:9 },
+    { s:10, title:'Medication Safety', n:9 },
+    { s:11, title:'Professionalism, Communication & Ethics', n:7 },
+    { s:12, title:'Advanced Procedures, Mechanical Ventilation & PICU Liberation', n:12 }
+  ];
+  var OSCE = [
+    'Rapid paediatric assessment & escalation (Section 1)',
+    'Oxygen device selection & bag-mask ventilation (Section 2)',
+    'Vascular access, fluid bolus & haemodynamic recognition (Section 3)',
+    'Mega-code: rhythm ID, CPR & defibrillation (Section 4)',
+    'GCS/AVPU, seizure & raised-ICP management (Section 5)',
+    'Trauma primary survey, spinal immobilisation & MBTP (Section 6)',
+    'Stabilisation & ISBAR handover (Section 7)',
+    'DKA management & extracorporeal circuit check (Section 8)',
+    'Bundle compliance audit (Section 9)',
+    'High-alert medication double-check (Section 10)',
+    'AIDET/ISBAR/SPIKES family scenario (Section 11)',
+    'Advanced airway prep & ventilator/liberation check (Section 12)'
+  ];
+  var TOTAL = SECTIONS.reduce(function(a, x){ return a + x.n; }, 0);
+  var PASS_MARK = Math.ceil(TOTAL * PASS_FRACTION);
+  var byId = {}; BANK.forEach(function(q){ byId[q.id] = q; });
+  var secTitle = {}; SECTIONS.forEach(function(x){ secTitle[x.s] = x.title; });
+  function $(id){ return document.getElementById(id); }
+  function nn(n){ return String(n).padStart(2, '0'); }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  document.getElementById('osceList').innerHTML = OSCE.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+
+  /* ---- state ---- */
+  var preview = false, remoteProg = null, needLogin = false;
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { attempts: [] }; } catch(e) { return { attempts: [] }; } }
+  var st = load(); if (!st.attempts) st.attempts = [];
+  function save(){ if (preview) return; localStorage.setItem(KEY, JSON.stringify(st)); }
+
+  /* ---- eligibility: every module post-test passed (this device or the account) ---- */
+  function modPassed(n){
+    var k = nn(n);
+    try { var l = JSON.parse(localStorage.getItem('pccn_mod' + k + '_progress_v3') || 'null'); if (l && l.pass) return true; } catch(e) {}
+    var r = remoteProg && remoteProg['mod' + k] && remoteProg['mod' + k].quiz;
+    return !!(r && r.pass);
+  }
+  function passedAlready(){ return st.attempts.some(function(a){ return a.pass; }); }
+  function renderIntro(){
+    var done = 0, html = '';
+    for (var n = 1; n <= 12; n++) { var ok = modPassed(n); if (ok) done++; html += '<div class="fx-mod ' + (ok ? 'ok' : 'no') + '">Module ' + nn(n) + (ok ? ' ✓' : '') + '</div>'; }
+    $('eligMods').innerHTML = html;
+    var eligible = done === 12;
+    $('eligText').textContent = eligible ? 'All 12 module post-tests are passed. You can sit the exam.' : 'The exam opens once all 12 module post-tests are passed at 80%. Passed so far: ' + done + ' of 12.';
+    var ws = remoteProg && remoteProg.workshop;
+    $('wsText').textContent = ws ? ('Hands-on workshop on record' + (ws.pass ? ' (passed' + (ws.date ? ', ' + ws.date : '') + ')' : ' (not yet passed)') + '. Workshop sign-off is also needed for the certificate.') : 'Workshop sign-off is also needed for the certificate; it is recorded by faculty.';
+    var used = st.attempts.length, at = '';
+    if (st.current) at = '<div class="fx-note">You have an exam in progress. The clock kept running while the page was closed.</div>';
+    else if (passedAlready()) { var p = st.attempts.filter(function(a){ return a.pass; })[0]; at = '<div class="fx-note" style="background:#EBF8F4;border-color:#1B9E7E;color:#0F5A47;">You passed the online exam on ' + esc(p.date) + ' with ' + p.score + '/' + p.total + ' (' + p.pct + '%).</div>'; }
+    else if (used >= MAX_ATTEMPTS) at = '<div class="fx-note">Both attempts have been used. The course rules call for a 1:1 review with your preceptor; the course office can then reopen the exam.</div>';
+    else if (used === 1) at = '<div class="fx-note">Your first attempt scored ' + st.attempts[0].pct + '%. You have one retake. Revise the sections you scored lowest in first.</div>';
+    $('attemptText').innerHTML = at;
+    if (needLogin) at = '<div class="fx-note">Sign in with your course account to sit the exam, so your result is saved to your record. <a href="PCCN_Login.html?next=PCCN_Final_Exam.html">Log in</a></div>' + at;
+    var can = !needLogin && ((preview || (eligible && !passedAlready() && used < MAX_ATTEMPTS)) || !!st.current);
+    $('startBtn').disabled = !can;
+    $('startBtn').textContent = st.current ? 'Continue the exam' : (preview ? 'Open the exam (preview)' : (used === 1 ? 'Start the retake' : 'Start the exam'));
+    $('previewNote').classList.toggle('hidden', !preview);
+  }
+
+  /* ---- exam ---- */
+  var cur = 0, timer = null;
+  function build(){
+    var ids = [];
+    SECTIONS.forEach(function(x){
+      var pool = BANK.filter(function(q){ return q.s === x.s; });
+      shuffle(pool).slice(0, x.n).forEach(function(q){ ids.push(q.id); });
+    });
+    ids = shuffle(ids);
+    var perm = {};
+    ids.forEach(function(id){ var q = byId[id]; perm[id] = q.fix ? [0,1,2,3] : shuffle([0,1,2,3]); });
+    var now = Date.now();
+    return { ids: ids, perm: perm, ans: {}, flags: {}, start: now, deadline: now + DURATION_MIN * 60000 };
+  }
+  function show(v){ ['vIntro','vExam','vResult'].forEach(function(x){ $(x).classList.toggle('hidden', x !== v); }); $('fxHead').classList.toggle('hidden', v === 'vExam'); window.scrollTo(0, 0); }
+  function answered(){ return Object.keys(st.current.ans).length; }
+  function renderQ(){
+    var c = st.current, id = c.ids[cur], q = byId[id], p = c.perm[id];
+    $('qMeta').textContent = 'Question ' + (cur + 1) + ' of ' + c.ids.length;
+    $('qText').textContent = q.text;
+    $('qOpts').innerHTML = p.map(function(oi, k){
+      return '<button type="button" class="fx-opt' + (c.ans[id] === oi ? ' on' : '') + '" data-oi="' + oi + '"><span class="L">' + 'ABCD'[k] + '</span><span>' + esc(q.options[oi]) + '</span></button>';
+    }).join('');
+    $('prevBtn').disabled = cur === 0;
+    $('nextBtn').textContent = cur === c.ids.length - 1 ? 'Review & submit' : 'Next';
+    $('flagBtn').textContent = c.flags[id] ? 'Remove flag' : 'Flag';
+    $('tCount').textContent = answered() + ' of ' + c.ids.length + ' answered';
+    renderGrid();
+  }
+  function renderGrid(){
+    var c = st.current;
+    $('grid').innerHTML = c.ids.map(function(id, i){
+      return '<button type="button" class="fx-cell' + (c.ans[id] != null ? ' ans' : '') + (c.flags[id] ? ' flag' : '') + (i === cur ? ' cur' : '') + '" data-i="' + i + '">' + (i + 1) + '</button>';
+    }).join('');
+  }
+  function tick(){
+    var left = st.current.deadline - Date.now();
+    if (left <= 0) { finish(true); return; }
+    var m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+    $('tLeft').textContent = m + ':' + String(s).padStart(2, '0') + ' left';
+    $('tLeft').classList.toggle('low', left < 10 * 60000);
+  }
+  function startExam(){
+    if (!st.current) { st.current = build(); save(); }
+    if (Date.now() >= st.current.deadline) { finish(true); return; }
+    cur = 0; show('vExam'); renderQ(); tick();
+    clearInterval(timer); timer = setInterval(tick, 1000);
+  }
+  $('startBtn').addEventListener('click', startExam);
+  $('qOpts').addEventListener('click', function(e){
+    var b = e.target.closest('.fx-opt'); if (!b) return;
+    st.current.ans[st.current.ids[cur]] = parseInt(b.getAttribute('data-oi'), 10); save(); renderQ();
+  });
+  $('grid').addEventListener('click', function(e){ var b = e.target.closest('.fx-cell'); if (!b) return; cur = parseInt(b.getAttribute('data-i'), 10); renderQ(); });
+  $('prevBtn').addEventListener('click', function(){ if (cur > 0) { cur--; renderQ(); } });
+  $('nextBtn').addEventListener('click', function(){ if (cur < st.current.ids.length - 1) { cur++; renderQ(); } else { $('gridCard').classList.remove('hidden'); confirmSubmit(); } });
+  $('flagBtn').addEventListener('click', function(){ var id = st.current.ids[cur]; if (st.current.flags[id]) delete st.current.flags[id]; else st.current.flags[id] = 1; save(); renderQ(); });
+  $('gridToggle').addEventListener('click', function(){ $('gridCard').classList.toggle('hidden'); });
+  $('submitBtn').addEventListener('click', confirmSubmit);
+  function confirmSubmit(){
+    var left = st.current.ids.length - answered(), fl = Object.keys(st.current.flags).length;
+    var msg = 'Submit your exam now?' + (left ? '\n\n' + left + ' question' + (left === 1 ? ' is' : 's are') + ' unanswered and will be marked wrong.' : '') + (fl ? '\n' + fl + ' question' + (fl === 1 ? ' is' : 's are') + ' flagged.' : '') + '\n\nYou cannot change answers after submitting.';
+    if (window.confirm(msg)) finish(false);
+  }
+
+  /* ---- marking ---- */
+  function finish(timedOut){
+    clearInterval(timer);
+    var c = st.current; if (!c) return;
+    var bySec = {}; SECTIONS.forEach(function(x){ bySec[x.s] = [0, 0]; });
+    var score = 0;
+    c.ids.forEach(function(id){ var q = byId[id]; bySec[q.s][1]++; if (c.ans[id] === q.answer) { score++; bySec[q.s][0]++; } });
+    var total = c.ids.length, pct = Math.round(score / total * 100);
+    var attempt = { score: score, total: total, pct: pct, pass: score >= Math.ceil(total * PASS_FRACTION), date: new Date().toISOString().slice(0, 10), timedOut: !!timedOut, minutes: Math.round((Math.min(Date.now(), c.deadline) - c.start) / 60000), bySection: bySec };
+    var sheet = { ids: c.ids, ans: c.ans };
+    delete st.current;
+    if (!preview) { st.attempts.push(attempt); st.last = sheet; save(); push(); }
+    renderResult(attempt, sheet);
+  }
+  function renderResult(a, sheet){
+    show('vResult');
+    $('rMeta').textContent = (preview ? 'Preview · not recorded · ' : 'Attempt ' + st.attempts.length + ' of ' + MAX_ATTEMPTS + ' · ') + a.date + (a.timedOut ? ' · submitted when time ran out' : '');
+    $('rScore').innerHTML = '<span class="' + (a.pass ? 'pass' : 'fail') + '">' + a.score + ' / ' + a.total + ' · ' + a.pct + '%</span>';
+    var left = MAX_ATTEMPTS - st.attempts.length;
+    $('rMsg').textContent = a.pass ? 'Passed. The online part of the final exam is complete. The OSCE circuit is the other part of certification.'
+      : (preview ? 'Below the 80% pass mark (' + PASS_MARK + ' of ' + TOTAL + ').' : left > 0 ? 'Not yet: the pass mark is ' + PASS_MARK + ' of ' + TOTAL + ' (80%). You have one retake. Revise the sections below that are under 80% before you start it.' : 'Not yet: the pass mark is ' + PASS_MARK + ' of ' + TOTAL + ' (80%). Both attempts are used, so the next step is a 1:1 review with your preceptor.');
+    $('rActions').innerHTML = '<a class="fx-btn" href="PCCN_My_Courses.html">My Courses</a>' + (preview ? ' <button class="fx-btn ghost" id="againBtn">Open again</button>' : '');
+    if ($('againBtn')) $('againBtn').onclick = function(){ renderIntro(); show('vIntro'); };
+    $('rTable').innerHTML = '<tr><th>Section</th><th style="text-align:right">Score</th></tr>' + SECTIONS.map(function(x){
+      var v = a.bySection[x.s] || [0, 0], p = v[1] ? Math.round(v[0] / v[1] * 100) : 0;
+      return '<tr><td>' + x.s + '. ' + esc(x.title) + '</td><td class="n ' + (p >= 80 ? 'pass' : 'fail') + '">' + v[0] + '/' + v[1] + '</td></tr>';
+    }).join('');
+    /* full answer review only once the exam is passed or both attempts are used, so the retake is not given away */
+    var showReview = sheet && (preview || a.pass || st.attempts.length >= MAX_ATTEMPTS);
+    $('reviewCard').classList.toggle('hidden', !showReview);
+    if (showReview) $('review').innerHTML = sheet.ids.map(function(id, i){
+      var q = byId[id], g = sheet.ans[id], ok = g === q.answer;
+      return '<div class="fx-rev"><div class="fx-qmeta">Q' + (i + 1) + ' · Section ' + q.s + '</div><div style="font-weight:600;margin:4px 0;">' + esc(q.text) + '</div>' +
+        '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ ' : '✗ Your answer: ' + (g == null ? 'none' : esc(q.options[g])) + ' · Correct: ') + esc(q.options[q.answer]) + '</div><div class="why">' + esc(q.why) + '</div></div>';
+    }).join('');
+  }
+
+  /* ---- account sync: users/{uid}.progress.final ---- */
+  function push(){
+    if (preview || !window.PCCN_AUTH) return;
+    var u = PCCN_AUTH.currentUser(), db = PCCN_AUTH.db(); if (!u || !db) return;
+    var best = st.attempts.reduce(function(b, a){ return !b || a.score > b.score ? a : b; }, null);
+    db.collection('users').doc(u.uid).set({ progress: { final: { attempts: st.attempts, pass: passedAlready(), best: best, updatedAt: new Date().toISOString() } } }, { merge: true })
+      .catch(function(e){ console.error('PCCN final exam sync failed', e); });
+  }
+  renderIntro();
+  if (window.PCCN_AUTH) PCCN_AUTH.onChange(function(u){
+    var db = PCCN_AUTH.db(); needLogin = !u; if (!u || !db) { renderIntro(); return; }
+    db.collection('admins').doc(u.uid).get().then(function(a){ if (a.exists && !st.attempts.length && !st.current) preview = true; }).catch(function(){})
+    .then(function(){ return db.collection('users').doc(u.uid).get(); }).then(function(d){
+      remoteProg = (d && d.exists && d.data().progress) || null;
+      var rf = remoteProg && remoteProg.final;
+      if (rf && rf.attempts && rf.attempts.length > st.attempts.length) { st.attempts = rf.attempts; save(); }
+      else if (st.attempts.length && (!rf || !rf.attempts || rf.attempts.length < st.attempts.length)) push();
+      renderIntro();
+    }).catch(function(){ renderIntro(); });
+  });
+})();
+</script>
+</body>
+</html>

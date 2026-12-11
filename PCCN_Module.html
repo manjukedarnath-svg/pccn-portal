@@ -470,6 +470,7 @@ main{flex:1;}
   .pccn-nav-actions{margin-left:auto;}
 }
 </style>
+<script src="pccn-question-bank.js"></script>
 </head>
 <body>
 
@@ -508,6 +509,8 @@ main{flex:1;}
       <div class="sessions3-grid" id="sessionsGrid"></div>
 
       <div id="stripWrap"></div>
+
+      <div id="pretestWrap"></div>
 
       <div class="mod-label">Learning objectives</div>
       <div class="obj-card" id="objCard"></div>
@@ -1917,6 +1920,13 @@ var PCCN_MODULES = [
 
   var modN = parseInt(qs('m'), 10) || 1;
   var mod = PCCN_MODULES.find(function(x){ return x.n === modN; }) || PCCN_MODULES[0];
+  (function(){ /* pre-test and the extra quiz items live in pccn-question-bank.js */
+    var b = window.PCCN_QBANK && window.PCCN_QBANK[String(mod.n).padStart(2,'0')];
+    if (!b || !b.pretest) return;
+    mod.pretest = b.pretest;
+    if (b.quizAdd) mod.quiz = mod.quiz.concat(b.quizAdd);
+  })();
+  var PASS_FRACTION = 0.8;
   modN = mod.n;
   var P = PCCN_PILLARS[mod.pillar];
   var STORAGE_KEY = 'pccn_mod' + nn(modN) + '_progress_v3';
@@ -2044,8 +2054,54 @@ var PCCN_MODULES = [
     document.getElementById('gridWrap').innerHTML = gridHtml;
   }
 
+  // ---- pre-test (ungraded baseline) ----
+  if (mod.pretest && mod.pretest.length) {
+    var PT_KEY = 'pccn_mod' + nn(modN) + '_pretest';
+    var ptWrap = document.getElementById('pretestWrap');
+    ptWrap.innerHTML = '<div class="mod-label">Pre-test — ' + mod.pretest.length + ' questions · ungraded baseline</div><div class="quiz-card" id="pretestCard"></div>';
+    var ptCard = document.getElementById('pretestCard');
+    var ptPicks = {}, ptDone = false;
+    var ptRender = function(){
+      ptCard.innerHTML = '';
+      mod.pretest.forEach(function(q, qi){
+        var qDiv = document.createElement('div');
+        qDiv.className = 'quiz-q';
+        qDiv.innerHTML = '<div class="qtext">' + (qi + 1) + '. ' + q.text + '</div><div class="quiz-opts">' + q.options.map(function(opt, oi){
+          var cls = 'quiz-opt' + (ptDone ? ' disabled' : '') + (ptPicks[qi] === oi && !ptDone ? ' picked' : '');
+          var mark = '';
+          if (ptDone) { if (oi === q.answer) { cls += ' correct'; mark = '✓ Correct'; } else if (ptPicks[qi] === oi) { cls += ' wrong'; mark = '✗ Your answer'; } }
+          return '<div class="' + cls + '" data-qi="' + qi + '" data-oi="' + oi + '"><span class="qdot"></span><span class="qopt-text">' + opt + '</span><span class="qmark">' + mark + '</span></div>';
+        }).join('') + '</div>';
+        if (ptDone && q.why) { var w = document.createElement('div'); w.className = 'rwhy'; w.textContent = q.why; qDiv.appendChild(w); }
+        ptCard.appendChild(qDiv);
+      });
+      if (!ptDone) {
+        var b = document.createElement('button');
+        b.className = 'quiz-submit'; b.textContent = 'Check my answers';
+        b.disabled = Object.keys(ptPicks).length < mod.pretest.length;
+        b.addEventListener('click', function(){
+          ptDone = true;
+          var sc = mod.pretest.filter(function(q, i){ return ptPicks[i] === q.answer; }).length;
+          try { localStorage.setItem(PT_KEY, JSON.stringify({ score: sc, total: mod.pretest.length, date: Date.now() })); } catch(e) {}
+          ptRender();
+        });
+        ptCard.appendChild(b);
+        ptCard.querySelectorAll('.quiz-opt').forEach(function(el){
+          el.addEventListener('click', function(){ ptPicks[el.getAttribute('data-qi')] = parseInt(el.getAttribute('data-oi'), 10); ptRender(); });
+        });
+      } else {
+        var sc2 = mod.pretest.filter(function(q, i){ return ptPicks[i] === q.answer; }).length;
+        var bn = document.createElement('div');
+        bn.className = 'result-banner';
+        bn.innerHTML = '<div class="rtitle">Baseline: ' + sc2 + '/' + mod.pretest.length + '</div>No pass or fail here — it shows where to focus as you work through the module.';
+        ptCard.appendChild(bn);
+      }
+    };
+    ptRender();
+  }
+
   // ---- quiz ----
-  document.getElementById('quizLabel').textContent = 'Module quiz — ' + mod.quiz.length + ' questions · >50% to progress';
+  document.getElementById('quizLabel').textContent = 'Module quiz — ' + mod.quiz.length + ' questions · 80% to pass';
   var quizCard = document.getElementById('quizCard');
   var picks = {};
   var submitted = false;
@@ -2085,7 +2141,7 @@ var PCCN_MODULES = [
         if (Object.keys(picks).length < mod.quiz.length) return;
         submitted = true;
         var score = mod.quiz.filter(function(q, i){ return picks[i] === q.answer; }).length;
-        var pass = (score / mod.quiz.length) > 0.5;
+        var pass = score >= Math.ceil(mod.quiz.length * PASS_FRACTION);
         try{
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ score: score, total: mod.quiz.length, pass: pass, date: Date.now() }));
         }catch(e){}
@@ -2102,7 +2158,7 @@ var PCCN_MODULES = [
       });
     } else {
       var score = mod.quiz.filter(function(q, i){ return picks[i] === q.answer; }).length;
-      var pass = (score / mod.quiz.length) > 0.5;
+      var pass = score >= Math.ceil(mod.quiz.length * PASS_FRACTION);
       var pct = Math.round(score / mod.quiz.length * 100);
       var banner = document.createElement('div');
       banner.className = 'result-banner';
@@ -2153,5 +2209,33 @@ var PCCN_MODULES = [
 <script src="pccn-firebase-config.js"></script>
 <script src="pccn-auth.js"></script>
 <script src="pccn-gate.js"></script>
+<script>
+/* Save module quiz results to the learner's account (as Modules 01–04 do) so My Courses and Admin see them. */
+(function(){
+  if (!window.PCCN_AUTH) return;
+  var n = parseInt(new URLSearchParams(location.search).get('m'), 10) || 1;
+  var modKey = 'mod' + String(n).padStart(2, '0');
+  var qKey = 'pccn_' + modKey + '_progress_v3';
+  function push(){
+    var u = PCCN_AUTH.currentUser(), db = PCCN_AUTH.db();
+    if (!u || !db) return;
+    var quiz = null; try { quiz = JSON.parse(localStorage.getItem(qKey) || 'null'); } catch(e) {}
+    if (!quiz) return;
+    var payload = {}; payload[modKey] = { quiz: quiz, updatedAt: new Date().toISOString() };
+    if (quiz.pass) payload[modKey].steps = firebase.firestore.FieldValue.arrayUnion('quiz');
+    db.collection('users').doc(u.uid).set({ progress: payload }, { merge: true }).catch(function(e){ console.error('PCCN sync failed', e); });
+  }
+  var origSet = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(k, v){ origSet(k, v); if (k === qKey) push(); };
+  PCCN_AUTH.onChange(function(u){
+    var db = PCCN_AUTH.db(); if (!u || !db) return;
+    db.collection('users').doc(u.uid).get().then(function(d){
+      var v = d.data(), rem = v && v.progress && v.progress[modKey] && v.progress[modKey].quiz;
+      if (rem && !localStorage.getItem(qKey)) origSet(qKey, JSON.stringify(rem));
+      push();
+    }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
